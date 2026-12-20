@@ -1,0 +1,4049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HWU Year 1 Workspace - Holiday &amp; Semester II Prep</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-hover: #1d4ed8;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-hover: #60a5fa;
+      --green: #4ade80;
+      --green-bg: rgba(34, 197, 94, 0.15);
+      --green-border: rgba(34, 197, 94, 0.35);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --red: #f87171;
+      --red-bg: rgba(239, 68, 68, 0.15);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand .subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-wrap {
+      text-align: right;
+    }
+
+    .pill-holiday {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .clock-text {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin-top: 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      font-family: var(--font);
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+    .btn-danger { color: var(--red); border-color: rgba(185, 28, 28, 0.3); }
+    .btn-danger:hover { background: var(--red-bg); }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: var(--font);
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* Layout Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 660px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .status-wrap { text-align: left; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-sub {
+      margin: -4px 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Hero Banner */
+    .banner-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .banner-row { grid-template-columns: 1fr; }
+    }
+
+    .stat-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .stat-banner.done {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .stat-banner .sb-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .stat-banner .sb-title { font-weight: 700; font-size: 13.5px; }
+    .stat-banner .sb-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat-banner.done .sb-desc { color: var(--green); }
+
+    /* Countdown chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip strong { color: var(--text); }
+    .chip.blue { background: var(--accent-soft); border-color: rgba(37, 99, 235, 0.25); color: var(--accent); }
+    .chip.green { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .chip.amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+
+    /* Progress bars */
+    .prog-row { margin-bottom: 10px; }
+    .prog-row:last-child { margin-bottom: 0; }
+    .prog-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+    .prog-track {
+      height: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .prog-fill.green { background: #16a34a; }
+
+    /* Checklists */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.12s;
+      user-select: none;
+    }
+    .check-item:hover { background: var(--surface-alt); }
+    .check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked .ci-text {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .ci-text { font-size: 13px; flex: 1; }
+    .ci-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    /* Segmented controls / Pills */
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    textarea { resize: vertical; min-height: 76px; }
+
+    /* Sub-nav inside Study Hub */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .subtab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .subtab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Study items & tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    .table-wrap { overflow-x: auto; }
+
+    .formula-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+    .formula-card .fc-term { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+    .formula-card .fc-detail { font-size: 12.5px; color: var(--text); font-family: var(--mono); word-break: break-word; }
+    .formula-card .fc-detail.prose { font-family: var(--font); color: var(--muted); }
+
+    .blur-recall .fc-detail {
+      filter: blur(5px);
+      transition: filter 0.2s;
+      cursor: pointer;
+    }
+    .blur-recall .formula-card:hover .fc-detail,
+    .blur-recall .formula-card.revealed .fc-detail {
+      filter: none;
+    }
+
+    /* Error fix comparison */
+    .diff-bad { color: var(--red); background: var(--red-bg); padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 12px; }
+    .diff-good { color: var(--green); background: var(--green-bg); padding: 2px 6px; border-radius: 4px; font-family: var(--mono); font-size: 12px; }
+
+    /* Flashcard box */
+    .flashcard-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      text-align: center;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .fc-q { font-size: 15.5px; font-weight: 700; max-width: 640px; }
+    .fc-a {
+      font-size: 13.5px;
+      color: var(--text);
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      max-width: 640px;
+      margin-top: 4px;
+    }
+
+    /* Alert / Info box */
+    .callout {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+    .callout.amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+    .callout.blue { background: var(--accent-soft); border-color: rgba(37, 99, 235, 0.25); color: var(--text); }
+    .callout.green { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+
+    /* Heatmap */
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 4px;
+    }
+    @media (max-width: 600px) {
+      .heatmap { grid-template-columns: repeat(13, 1fr); }
+    }
+    .hm-cell {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .hm-l1 { background: #bfdbfe; border-color: #93c5fd; }
+    .hm-l2 { background: #60a5fa; border-color: #3b82f6; }
+    .hm-l3 { background: #2563eb; border-color: #1d4ed8; }
+    .hm-l4 { background: #16a34a; border-color: #15803d; }
+
+    /* Dict lookup results */
+    .lookup-res {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+    .flex-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .date-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Command Header -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>HWU Year 1 Workspace &ndash; Holiday &amp; Semester II Prep</h1>
+          <p class="subtitle">Student: Erkhan (CE101 / Kazakh Group 103) &middot; Heriot-Watt University Aktobe</p>
+        </div>
+        <div class="top-actions">
+          <div class="status-wrap">
+            <div class="pill-holiday"><span class="dot"></span> Winter Holidays (Dec 20 &ndash; Jan 3)</div>
+            <div class="clock-text" id="aktobeClock">Aktobe Time: --:--:--</div>
+          </div>
+          <button class="btn btn-sm" id="themeToggleBtn" type="button" onclick="toggleTheme()">Dark Mode</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Workspace Sections">
+        <button class="tab-btn active" type="button" data-tab="today" onclick="switchTab('today')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Today &amp; Tasks
+        </button>
+        <button class="tab-btn" type="button" data-tab="study" onclick="switchTab('study')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Study Hub (Sem II Prep)
+        </button>
+        <button class="tab-btn" type="button" data-tab="training" onclick="switchTab('training')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Training &amp; Health
+        </button>
+        <button class="tab-btn" type="button" data-tab="calendar" onclick="switchTab('calendar')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Academic Calendar
+        </button>
+        <button class="tab-btn" type="button" data-tab="roadmap" onclick="switchTab('roadmap')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Roadmap &amp; Sync
+        </button>
+      </nav>
+    </header>
+
+    <!-- Tab Panels -->
+    <main id="tab-today"></main>
+    <main id="tab-study" class="hidden"></main>
+    <main id="tab-training" class="hidden"></main>
+    <main id="tab-calendar" class="hidden"></main>
+    <main id="tab-roadmap" class="hidden"></main>
+
+    <footer class="footer-note">
+      Read-only curriculum config (no edit mode) &middot; Pure 7-bit ASCII source (GitHub Pages safe) &middot; <span id="saveIndicator">Saved locally</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // =========================================================================
+    // READ-ONLY CURRICULUM & CONFIGURATION (Changes managed by updating source)
+    // =========================================================================
+    const APP_DATA = {
+  "meta": {
+    "appTitle": "HWU Year 1 Workspace - Holiday & Semester II Prep",
+    "studentName": "Erkhan (Era)",
+    "groupInfo": "CE101 / Kazakh Group 103",
+    "university": "Heriot-Watt University Aktobe",
+    "timezone": "Asia/Aqtobe",
+    "holidayBannerTitle": "Winter Break Checklist",
+    "holidayWindowLabel": "Dec 20, 2026 - Jan 3, 2027",
+    "holidayShortLabel": "Winter Holidays (Dec 20 - Jan 3)",
+    "orientationDate": "2027-01-04",
+    "classesStartDate": "2027-01-11",
+    "loveStoryDeadline": "2026-12-20",
+    "examWindowLabel": "Semester I Winter Exams: 100% Completed",
+    "oxEapUrl": "https://elt.oup.com/student/oxfordeap/b1plus?cc=gb&selLanguage=en"
+  },
+  "dailyChecklist": [
+    {
+      "id": "d_love",
+      "label": "Finish final 10% of Love Story & present to Mom & Dad",
+      "cat": "Family",
+      "tier": "Light"
+    },
+    {
+      "id": "d_phys",
+      "label": "Physics (25m): Review mechanics, vectors, work & energy formulas",
+      "cat": "Physics",
+      "tier": "Moderate"
+    },
+    {
+      "id": "d_math",
+      "label": "Maths (25m): Practice derivatives, chain rule & algebra drill",
+      "cat": "Maths",
+      "tier": "Moderate"
+    },
+    {
+      "id": "d_ict",
+      "label": "ICT / CS (30m): Solve 1 LeetCode problem or review binary/complexity",
+      "cat": "ICT",
+      "tier": "Full"
+    },
+    {
+      "id": "d_eap",
+      "label": "EAP (20m): Review Oxford B1+ & 1 tutor error-fix rule (Jin and Wang)",
+      "cat": "EAP",
+      "tier": "Light"
+    },
+    {
+      "id": "d_fc",
+      "label": "Flashcards (10m): Complete due SM-2 spaced repetition cards",
+      "cat": "Study",
+      "tier": "Light"
+    },
+    {
+      "id": "d_stretch",
+      "label": "Mobility (15m): Full-body stretching (hamstrings, hips, shoulders)",
+      "cat": "Health",
+      "tier": "Light"
+    },
+    {
+      "id": "d_dance",
+      "label": "Dance (30m): Footwork, rhythm & groove practice (2-3x/week)",
+      "cat": "Health",
+      "tier": "Full"
+    },
+    {
+      "id": "d_cobalt",
+      "label": "Garage (30m): Work on Dad's Chevrolet Cobalt diagnostics",
+      "cat": "Family",
+      "tier": "Moderate"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms_love",
+      "title": "1. Love Story Tribute Project (Parents Gift)",
+      "subtitle": "Deadline: Before Dec 20, 2026 (9 of 10 complete = 90%)",
+      "category": "Family",
+      "subtasks": [
+        {
+          "id": "ls_1",
+          "text": "Define story timeline and emotional arc"
+        },
+        {
+          "id": "ls_2",
+          "text": "Collect and sort family photos and clips"
+        },
+        {
+          "id": "ls_3",
+          "text": "Draft Kazakh/Russian tribute script and captions"
+        },
+        {
+          "id": "ls_4",
+          "text": "Select music tracks and pacing markers"
+        },
+        {
+          "id": "ls_5",
+          "text": "Assemble AI-assisted scenes and transitions"
+        },
+        {
+          "id": "ls_6",
+          "text": "Edit timeline at 60 FPS in DaVinci Resolve"
+        },
+        {
+          "id": "ls_7",
+          "text": "Add titles, color balance, and audio ducking"
+        },
+        {
+          "id": "ls_8",
+          "text": "Export master video and verify playback on phone & TV"
+        },
+        {
+          "id": "ls_9",
+          "text": "Prepare final package/backup copy before presentation"
+        },
+        {
+          "id": "ls_10",
+          "text": "Final 10%: Present finished tribute to Mom & Dad"
+        }
+      ]
+    },
+    {
+      "id": "ms_exams",
+      "title": "2. Semester I Winter Examinations",
+      "subtitle": "Dec 14 - Dec 18, 2026 (Interim Assessment)",
+      "category": "Academics",
+      "subtasks": [
+        {
+          "id": "ex_1",
+          "text": "Completed Kazakh Language module (Group 103)"
+        },
+        {
+          "id": "ex_2",
+          "text": "Submitted Assignment 1 (Concept Definition paragraph)"
+        },
+        {
+          "id": "ex_3",
+          "text": "Delivered Assignment 2 (Poster presentation on deepfakes)"
+        },
+        {
+          "id": "ex_4",
+          "text": "Submitted Assignment 3 (AI in education essay)"
+        },
+        {
+          "id": "ex_5",
+          "text": "Completed Winter Interim Assessment exams (Dec 14 - 18)"
+        }
+      ]
+    },
+    {
+      "id": "ms_cobalt",
+      "title": "3. Dad's Chevrolet Cobalt Repair",
+      "subtitle": "Startup misfire, rough idle & shaking diagnosis",
+      "category": "Family",
+      "subtasks": [
+        {
+          "id": "cb_1",
+          "text": "Plug in OBD-II (ELM327) scanner and log P0300 / P0301-P0304 codes"
+        },
+        {
+          "id": "cb_2",
+          "text": "Inspect all 4 spark plugs for soot, oil fouling, or worn electrodes"
+        },
+        {
+          "id": "cb_3",
+          "text": "Replace worn spark plugs and torque properly"
+        },
+        {
+          "id": "cb_4",
+          "text": "Inspect ignition coil boots/housing and swap-test suspect cylinder"
+        },
+        {
+          "id": "cb_5",
+          "text": "Check fuel injector wiring clips and run screwdriver click test at idle"
+        },
+        {
+          "id": "cb_6",
+          "text": "Test cold start smoothness and clear diagnostic codes"
+        }
+      ]
+    },
+    {
+      "id": "ms_repapp",
+      "title": "4. Group Representative Web App (CE101 / 103)",
+      "subtitle": "Winter Break MVP for Semester II launch",
+      "category": "ICT",
+      "subtasks": [
+        {
+          "id": "rp_1",
+          "text": "List core rep workflows (attendance, notices, deadlines)"
+        },
+        {
+          "id": "rp_2",
+          "text": "Design clean mobile-first UI (HTML/CSS/JS)"
+        },
+        {
+          "id": "rp_3",
+          "text": "Configure Supabase tables or local persistence"
+        },
+        {
+          "id": "rp_4",
+          "text": "Deploy MVP and test with CE101 classmates in Jan 2027"
+        }
+      ]
+    },
+    {
+      "id": "ms_lc60",
+      "title": "5. Year 1 Algorithms & LeetCode Target (60 Problems)",
+      "subtitle": "Linked automatically to your ICT LeetCode tracker",
+      "category": "ICT",
+      "linkedType": "leetcode",
+      "targetCount": 60,
+      "subtasks": []
+    }
+  ],
+  "defaultPrechecked": {
+    "milestones": {
+      "ls_1": true,
+      "ls_2": true,
+      "ls_3": true,
+      "ls_4": true,
+      "ls_5": true,
+      "ls_6": true,
+      "ls_7": true,
+      "ls_8": true,
+      "ls_9": true,
+      "ex_1": true,
+      "ex_2": true,
+      "ex_3": true,
+      "ex_4": true,
+      "ex_5": true
+    },
+    "dailyToday": {}
+  },
+  "studySubjects": {
+    "physics": {
+      "title": "Physics (English-Medium Foundation)",
+      "subtitle": "Core concepts, SI units, English physics vocabulary & worked formulas",
+      "note": "No Semester II Physics PDFs uploaded yet - these are high-yield Heriot-Watt foundation topics ready to swap once you receive your syllabus.",
+      "sections": [
+        {
+          "heading": "1. SI Units, Vectors & Kinematics",
+          "items": [
+            {
+              "term": "SI Base Units",
+              "detail": "Length (m), Mass (kg), Time (s), Electric Current (A), Temperature (K), Amount of substance (mol). Always convert km/h to m/s by dividing by 3.6."
+            },
+            {
+              "term": "Scalars vs. Vectors",
+              "detail": "Scalars have magnitude only (speed, distance, mass, energy). Vectors have magnitude AND direction (velocity, displacement, force, acceleration, momentum)."
+            },
+            {
+              "term": "Vector Components",
+              "detail": "Fx = F * cos(theta), Fy = F * sin(theta). Resultant magnitude: R = sqrt(Rx^2 + Ry^2). Direction: theta = atan2(Ry, Rx)."
+            },
+            {
+              "term": "SUVAT Equations (Constant Acceleration)",
+              "detail": "v = u + a*t  |  s = u*t + 0.5*a*t^2  |  v^2 = u^2 + 2*a*s  |  s = 0.5*(u + v)*t. (u = initial velocity, v = final velocity, s = displacement)."
+            },
+            {
+              "term": "Free Fall & Projectile Motion",
+              "detail": "Vertical acceleration a_y = -g (-9.81 m/s^2). Horizontal velocity v_x is constant (ignoring air drag). At peak height, v_y = 0."
+            }
+          ]
+        },
+        {
+          "heading": "2. Forces, Newton's Laws & Equilibrium",
+          "items": [
+            {
+              "term": "Newton's 1st Law (Inertia)",
+              "detail": "An object remains at rest or moves at constant velocity unless a net external force acts on it (Sum F = 0)."
+            },
+            {
+              "term": "Newton's 2nd Law",
+              "detail": "F_net = m * a (units: Newtons, 1 N = 1 kg*m/s^2). Always draw a Free-Body Diagram (FBD) first."
+            },
+            {
+              "term": "Newton's 3rd Law",
+              "detail": "Every action force has an equal and opposite reaction force acting on TWO different objects."
+            },
+            {
+              "term": "Friction & Weight",
+              "detail": "Weight W = m * g. Static friction f_s <= mu_s * N. Kinetic friction f_k = mu_k * N (opposes sliding)."
+            },
+            {
+              "term": "Torque (Moment of a Force)",
+              "detail": "tau = F * d * sin(theta) (N*m). Equilibrium requires Sum F = 0 AND Sum tau = 0."
+            }
+          ]
+        },
+        {
+          "heading": "3. Work, Energy, Power & Momentum",
+          "items": [
+            {
+              "term": "Work Done",
+              "detail": "W = F * s * cos(theta) (Joules, 1 J = 1 N*m). Zero work if force is perpendicular to displacement (theta = 90 deg)."
+            },
+            {
+              "term": "Kinetic & Potential Energy",
+              "detail": "KE = 0.5 * m * v^2  |  Gravitational PE = m * g * h  |  Elastic PE = 0.5 * k * x^2."
+            },
+            {
+              "term": "Conservation of Mechanical Energy",
+              "detail": "Without friction: KE_i + PE_i = KE_f + PE_f. With friction: KE_i + PE_i = KE_f + PE_f + W_loss."
+            },
+            {
+              "term": "Power & Efficiency",
+              "detail": "P = W / t = F * v (Watts, 1 W = 1 J/s). Efficiency = (Useful Output / Total Input) * 100%."
+            },
+            {
+              "term": "Momentum & Impulse",
+              "detail": "p = m * v (kg*m/s). Impulse J = F * dt = dp. In closed systems, total momentum is conserved in collisions."
+            }
+          ]
+        },
+        {
+          "heading": "4. Electricity, Circuits & Waves",
+          "items": [
+            {
+              "term": "Ohm's Law & Power",
+              "detail": "V = I * R  |  P = V * I = I^2 * R = V^2 / R. Charge Q = I * t (Coulombs)."
+            },
+            {
+              "term": "Series vs. Parallel Resistors",
+              "detail": "Series: R_total = R1 + R2 + ... (same current I). Parallel: 1/R_total = 1/R1 + 1/R2 + ... (same voltage V)."
+            },
+            {
+              "term": "Wave Equation",
+              "detail": "v = f * lambda (speed = frequency * wavelength). Period T = 1 / f (seconds)."
+            },
+            {
+              "term": "English Lab Terms to Know",
+              "detail": "gradient/slope, uncertainty, systematic vs. random error, inversely proportional, directly proportional, negligible, magnitude, dissipate."
+            }
+          ]
+        }
+      ]
+    },
+    "maths": {
+      "title": "Mathematics (Engineering / CS Foundation)",
+      "subtitle": "Algebra, Functions, Trigonometry, Differentiation, Integration & Discrete Basics",
+      "note": "No Semester II Maths PDFs uploaded yet - covers core foundation calculus & algebra taught in English.",
+      "sections": [
+        {
+          "heading": "1. Algebra, Indices & Logarithms",
+          "items": [
+            {
+              "term": "Quadratic Formula & Discriminant",
+              "detail": "For a*x^2 + b*x + c = 0: x = (-b +/- sqrt(b^2 - 4ac)) / (2a). D = b^2 - 4ac (>0: 2 real roots; =0: 1 repeated root; <0: complex roots)."
+            },
+            {
+              "term": "Laws of Exponents (Indices)",
+              "detail": "a^m * a^n = a^(m+n) | a^m / a^n = a^(m-n) | (a^m)^n = a^(m*n) | a^(-n) = 1/a^n | a^(1/n) = n-th root of a."
+            },
+            {
+              "term": "Logarithm Rules (Critical for Big-O!)",
+              "detail": "log(AB) = log(A) + log(B) | log(A/B) = log(A) - log(B) | log(A^k) = k*log(A) | Change of base: log_b(x) = ln(x) / ln(b)."
+            },
+            {
+              "term": "Inverse & Composite Functions",
+              "detail": "(f o g)(x) = f(g(x)). Domain = allowed inputs; Range = possible outputs. Never divide by zero or take sqrt(negative) over R."
+            }
+          ]
+        },
+        {
+          "heading": "2. Trigonometry Essentials",
+          "items": [
+            {
+              "term": "Radians & Degrees",
+              "detail": "pi rad = 180 deg | pi/2 = 90 deg | pi/3 = 60 deg | pi/4 = 45 deg | pi/6 = 30 deg."
+            },
+            {
+              "term": "Exact Values",
+              "detail": "sin(30)=1/2, sin(45)=sqrt(2)/2, sin(60)=sqrt(3)/2. cos reverses this order. tan(x) = sin(x)/cos(x)."
+            },
+            {
+              "term": "Core Identities",
+              "detail": "sin^2(x) + cos^2(x) = 1 | sin(2x) = 2*sin(x)*cos(x) | cos(2x) = cos^2(x) - sin^2(x)."
+            }
+          ]
+        },
+        {
+          "heading": "3. Differentiation (Derivatives)",
+          "items": [
+            {
+              "term": "Power Rule & Constants",
+              "detail": "d/dx (x^n) = n * x^(n-1) | d/dx (c) = 0 | d/dx (e^x) = e^x | d/dx (ln x) = 1/x."
+            },
+            {
+              "term": "Trig Derivatives",
+              "detail": "d/dx (sin x) = cos x | d/dx (cos x) = -sin x | d/dx (tan x) = sec^2(x)."
+            },
+            {
+              "term": "Product Rule",
+              "detail": "(u*v)' = u'*v + u*v'."
+            },
+            {
+              "term": "Quotient Rule",
+              "detail": "(u/v)' = (u'*v - u*v') / v^2."
+            },
+            {
+              "term": "Chain Rule",
+              "detail": "d/dx [f(g(x))] = f'(g(x)) * g'(x). Example: d/dx (sin(3x^2)) = cos(3x^2) * 6x."
+            },
+            {
+              "term": "Stationary Points",
+              "detail": "Solve f'(x) = 0. Check second derivative: f''(x) > 0 => local minimum; f''(x) < 0 => local maximum."
+            }
+          ]
+        },
+        {
+          "heading": "4. Integration & Discrete CS Maths",
+          "items": [
+            {
+              "term": "Basic Antiderivatives",
+              "detail": "Int x^n dx = x^(n+1)/(n+1) + C (n != -1) | Int (1/x) dx = ln|x| + C | Int e^x dx = e^x + C."
+            },
+            {
+              "term": "Definite Integral (Area)",
+              "detail": "Int_a^b f(x) dx = F(b) - F(a). Area between curve and x-axis (watch negative regions!)."
+            },
+            {
+              "term": "Logic & Sets (CS Bridge)",
+              "detail": "De Morgan's Laws: NOT(A AND B) = (NOT A) OR (NOT B); NOT(A OR B) = (NOT A) AND (NOT B). Implication: A -> B equals (NOT A) OR B."
+            }
+          ]
+        }
+      ]
+    },
+    "ict": {
+      "title": "ICT & Computer Science Foundations",
+      "subtitle": "Binary, Hardware, Networking, Python, Git & Algorithms (Riot SWE Track)",
+      "note": "Connects your CS degree foundations with daily LeetCode practice (target: 60 solved in Year 1).",
+      "sections": [
+        {
+          "heading": "1. Data Representation & Logic Gates",
+          "items": [
+            {
+              "term": "Number Systems",
+              "detail": "Binary (base 2: 0,1), Decimal (base 10), Hexadecimal (base 16: 0-9, A-F). One hex digit = exactly 4 bits (e.g., 1011 = B, 255 = FF)."
+            },
+            {
+              "term": "Two's Complement (Signed Integers)",
+              "detail": "To negate a binary number: flip all bits, then add 1. 8-bit signed range is -128 to +127."
+            },
+            {
+              "term": "Logic Gates",
+              "detail": "AND (all 1), OR (any 1), NOT (invert), XOR (exactly one 1), NAND/NOR (universal gates)."
+            }
+          ]
+        },
+        {
+          "heading": "2. Architecture, OS & Networking",
+          "items": [
+            {
+              "term": "CPU Fetch-Decode-Execute Cycle",
+              "detail": "PC holds next instruction address -> MAR -> fetch from RAM to MDR -> CIR -> Control Unit decodes -> ALU executes -> update PC."
+            },
+            {
+              "term": "Memory Hierarchy (Fastest to Slowest)",
+              "detail": "Registers -> L1/L2/L3 Cache (SRAM) -> RAM (DRAM) -> NVMe SSD -> HDD."
+            },
+            {
+              "term": "TCP vs. UDP (Huge for Games!)",
+              "detail": "TCP: reliable, ordered, handshake (HTTP, chat, logins). UDP: fast, connectionless, low latency (real-time FPS/MOBA games like VALORANT)."
+            },
+            {
+              "term": "HTTP Status Codes",
+              "detail": "200 OK, 201 Created, 301 Redirect, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Server Error."
+            }
+          ]
+        },
+        {
+          "heading": "3. Big-O Time Complexity Cheat Sheet",
+          "items": [
+            {
+              "term": "O(1) Constant & O(log n) Logarithmic",
+              "detail": "Hash map lookup / array index = O(1). Binary search on sorted array = O(log n)."
+            },
+            {
+              "term": "O(n) Linear & O(n log n) Linearithmic",
+              "detail": "Single loop / two-pointer scan = O(n). Merge sort / Timsort / Quicksort avg = O(n log n)."
+            },
+            {
+              "term": "O(n^2) Quadratic & O(2^n) Exponential",
+              "detail": "Nested loops comparing all pairs = O(n^2) (avoid when n > 10^4). Naive recursive subsets = O(2^n)."
+            }
+          ]
+        },
+        {
+          "heading": "4. Essential Git & GitHub Pages Commands",
+          "items": [
+            {
+              "term": "git status / git add . / git commit -m \"msg\"",
+              "detail": "Check changes, stage all files, and save a snapshot locally.",
+              "cmd": "git status && git add . && git commit -m \"Update workspace\""
+            },
+            {
+              "term": "git push origin main",
+              "detail": "Upload committed changes to GitHub (auto-rebuilds GitHub Pages).",
+              "cmd": "git push origin main"
+            },
+            {
+              "term": "git pull origin main",
+              "detail": "Download latest changes when switching laptops.",
+              "cmd": "git pull origin main"
+            },
+            {
+              "term": "git log --oneline -n 10",
+              "detail": "View your last 10 commits compactly.",
+              "cmd": "git log --oneline -n 10"
+            }
+          ]
+        }
+      ]
+    },
+    "eap": {
+      "title": "EAP B1+ (Personalized From Your HWU Assignments)",
+      "subtitle": "Built directly from your Assignment 1, 2 & 3 feedback, Canvas rubrics & Oxford EAP B1+",
+      "officialLink": "https://elt.oup.com/student/oxfordeap/b1plus?cc=gb&selLanguage=en",
+      "tutorSummary": [
+        {
+          "area": "Assignment 1 (Definition Paragraph)",
+          "score": "45 / 50 (Definition: 5/10 Partly)",
+          "focus": "Write sharper concept definitions, use shorter sentences, fix 'a' before plurals, fix 'there/their', subject-verb agreement, and pick examples showing the engineering PROCESS (not just educational games like Kahoot)."
+        },
+        {
+          "area": "Assignment 2 (Poster Presentation)",
+          "score": "Strong visuals, rhythm & signposting",
+          "focus": "Respond more consistently to Q&A, back every claim fully with credible evidence, paraphrase ideas cleanly, and format every source accurately."
+        },
+        {
+          "area": "Assignment 3 (AI in Education Essay)",
+          "score": "Clear stance & logical 2-solution flow",
+          "focus": "Fix grammar/register errors that break clarity, add more than 3 credible English sources (replace weak journals like Arctic Journal), cite 2 authors as 'Jin and Wang, 2026' (NOT 'Jin et al.'), and explain solutions precisely."
+        }
+      ],
+      "rubricA3": [
+        {
+          "criterion": "Task / Argument Depth",
+          "pts": "20 pts (A: 17-20)",
+          "req": "Clear definitions & explanations for an educated non-specialist; critical discussion of sources integrated into a logical argument."
+        },
+        {
+          "criterion": "Coherence + Cohesion",
+          "pts": "20 pts (A: 17-20)",
+          "req": "Clear text-level signposting; general-to-specific paragraph flow; familiar-to-new progression using summarizing noun phrases + cohesive devices."
+        },
+        {
+          "criterion": "Language",
+          "pts": "20 pts (A: 17-20)",
+          "req": "Consistently accurate vocabulary range, consistently accurate grammar range, and consistently academic register."
+        },
+        {
+          "criterion": "Academic Integrity",
+          "pts": "20 pts (A: 17-20)",
+          "req": "Own stance backed by evidence; ideas reformulated/paraphrased (minimal direct quotes); accurate Harvard referencing & formatting."
+        }
+      ],
+      "essayChecklist": [
+        "Word count is 900 - 1,100 words (1,000 +/- 10%, references NOT counted)",
+        "Exactly 1 clearly defined problem and 1 (min) to 3 (max) specific solutions",
+        "Minimum 3+ English-language, peer-reviewed scholarly sources (check DOI / indexing - avoid weak journals)",
+        "Clear essay purpose / research question answered directly in thesis and conclusion",
+        "Concept defined accurately + explained with a relevant example for an educated non-specialist",
+        "General-to-specific organization inside introduction and body paragraphs",
+        "Smooth links between paragraphs (signposting + summarizing noun phrases like 'This limitation...')",
+        "2-author sources use 'Author A and Author B (Year)' - reserve 'et al.' strictly for 3+ authors",
+        "Academic register verified (no 'annoying work', 'in nowadays', 'lies down', or contractions)",
+        "Every sentence checked for articles (a/an/the), subject-verb agreement, and comma splices",
+        "Own stance clearly stated and backed by evidence (not just summarizing sources)",
+        "Ideas paraphrased in own words; Harvard reference list matches every in-text citation 1:1"
+      ],
+      "errorFixes": [
+        {
+          "src": "A1",
+          "bad": "developing a creative games",
+          "good": "creating interactive digital games",
+          "rule": "Never put 'a/an' before a plural countable noun ('games')."
+        },
+        {
+          "src": "A1",
+          "bad": "their have numerous works like a Kahoot",
+          "good": "there are numerous examples, such as...",
+          "rule": "'There are' expresses existence; 'their' shows possession. Do not use 'a' before proper names."
+        },
+        {
+          "src": "A1",
+          "bad": "Game developers builds a games",
+          "good": "Game developers build games",
+          "rule": "Plural subject ('developers') takes base verb ('build'), never '-s'."
+        },
+        {
+          "src": "A1",
+          "bad": "for check knowledge of a students",
+          "good": "to check students' knowledge",
+          "rule": "Use infinitive 'to + verb' (not 'for + verb') to express purpose; drop 'a' before plurals."
+        },
+        {
+          "src": "A3",
+          "bad": "Artificial intelligence has rapidly boom in nowadays",
+          "good": "Artificial intelligence has expanded rapidly in recent years",
+          "rule": "Present perfect requires past participle ('expanded'); replace 'in nowadays' with 'in recent years'."
+        },
+        {
+          "src": "A3",
+          "bad": "machine learning models surpass at automating",
+          "good": "machine learning models excel at automating",
+          "rule": "Correct collocation is 'excel at + -ing' ('surpass' means exceed something: 'surpass human speed')."
+        },
+        {
+          "src": "A3",
+          "bad": "more than real agency or moral accountability",
+          "good": "rather than genuine agency or moral accountability",
+          "rule": "Use 'rather than' (not 'more than') to contrast two concepts."
+        },
+        {
+          "src": "A3",
+          "bad": "over depending on automated software, can promote passivity",
+          "good": "over-reliance on automated software can promote passivity",
+          "rule": "Never put a single comma between the subject and its verb; prefer academic noun 'over-reliance'."
+        },
+        {
+          "src": "A3",
+          "bad": "tasks that difficulty is hard to constantly doing them",
+          "good": "repetitive, time-consuming tasks",
+          "rule": "Cut wordy circular phrasing; use precise academic adjectives."
+        },
+        {
+          "src": "A3",
+          "bad": "release instructors from annoying work",
+          "good": "free instructors from routine administrative tasks",
+          "rule": "Academic register: avoid informal words like 'annoying'."
+        },
+        {
+          "src": "A3",
+          "bad": "supports rather than harms for students relationships",
+          "good": "supports rather than harms student-teacher relationships",
+          "rule": "'Harm' is transitive (no 'for')."
+        },
+        {
+          "src": "A3",
+          "bad": "the future lies down not in replacing teachers",
+          "good": "the future lies not in replacing teachers",
+          "rule": "Idiomatic phrase for 'consists of' is 'lies in', not 'lies down in'."
+        },
+        {
+          "src": "A3",
+          "bad": "(Jin et al., 2026)  [2 authors: Jin & Wang]",
+          "good": "(Jin and Wang, 2026)",
+          "rule": "Harvard rule: 1 author = (Smith, 2025); 2 authors = (Jin and Wang, 2026); 3+ authors = (Barrios Tao et al., 2019)."
+        },
+        {
+          "src": "A3",
+          "bad": "efficiency, however, the growing capability...",
+          "good": "efficiency; however, the growing capability...",
+          "rule": "Comma splice error! Put a period (.) or semicolon (;) before 'however,' when joining two full clauses."
+        }
+      ],
+      "sampleBlueprints": [
+        {
+          "name": "CE Example (Green AI, 1,060w, 7 sources)",
+          "pattern": "Intro (broad AI impact -> energy tension -> define 'Green AI' -> 3 solutions roadmap) -> Problem body -> 3 distinct solutions (algorithms, datacenters, hardware lifecycle) -> Comparative evaluation (scalability vs cost vs timeline) -> Conclusion."
+        },
+        {
+          "name": "EE Example (Power Transmission Losses)",
+          "pattern": "Intro (definition + IEA 5-10% statistic -> 3 solutions) -> Solution 1 (HVDC: pros + cost drawback) -> Solution 2 (Reactive compensation: easy + partial fix) -> Solution 3 (Smart grid: future-proof + high investment) -> Synthesis comparing short- vs long-term rollout."
+        },
+        {
+          "name": "PE Example (Oil Spills Mitigation)",
+          "pattern": "Intro (engineering role + definition -> thesis) -> Chronic impact paragraph (Exxon Valdez / Deepwater Horizon) -> Solution 1 (Water hyacinth biosorbents with quantitative stat: 4 kg per 1 ton) -> Solution 2 (SAILs: 3 numbered advantages + cost limitation) -> Complementary conclusion."
+        }
+      ],
+      "phraseBank": [
+        {
+          "fn": "General-to-Specific Intro",
+          "ex": "In recent years, [topic] has transformed... However, this rapid expansion creates a central challenge: ... This essay evaluates [N] solutions to..."
+        },
+        {
+          "fn": "Summarizing Noun Phrase (Cohesion!)",
+          "ex": "This limitation suggests that... / Taken collectively, these strategies... / Such an integration offers..."
+        },
+        {
+          "fn": "Evaluating Limitations",
+          "ex": "While [Solution A] is highly scalable, its primary drawback is... / Full-scale adoption still requires..."
+        },
+        {
+          "fn": "Hedging & Academic Stance",
+          "ex": "The evidence indicates that... / It could be argued that... / Although X improves efficiency, it remains dependent on..."
+        },
+        {
+          "fn": "Poster Q&A Starters (A2 target)",
+          "ex": "That is a useful question. Based on [Author (Year)], ... / To clarify that point briefly, ... / While our study focused on X, Y warrants further research."
+        }
+      ],
+      "bonusNotes": "Kazakh (Group 103) Quick Tip: Keep summarizing key vocabulary & Kazakh poetry/proverb themes weekly. Korean (Year 2 Preview): Wait until B1+ English is solid before adding 15 min/day Hangul."
+    }
+  },
+  "flashcards": [
+    {
+      "id": "fc_e1",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A1 sentence: 'Game developers builds a games.'",
+      "a": "'Game developers build games.' (Plural subject takes base verb 'build'; never use 'a' with plural nouns.)"
+    },
+    {
+      "id": "fc_e2",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A1 phrase: 'their have numerous works like a Kahoot'",
+      "a": "'There are numerous examples, such as...' ('there are' for existence, not 'their'; no 'a' before proper names.)"
+    },
+    {
+      "id": "fc_e3",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A1 phrase: 'for check knowledge of a students'",
+      "a": "'to check students' knowledge' (Use 'to + verb' for purpose; drop 'a' before plural nouns.)"
+    },
+    {
+      "id": "fc_e4",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A3 phrase: 'has rapidly boom in nowadays'",
+      "a": "'has expanded rapidly in recent years' (Present perfect = has + V3; never write 'in nowadays'.)"
+    },
+    {
+      "id": "fc_e5",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A3 collocation: 'models surpass at automating'",
+      "a": "'models excel at automating' ('excel at + -ing' means very good at; 'surpass' takes a direct object.)"
+    },
+    {
+      "id": "fc_e6",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A3 contrast: 'statistical patterns more than real agency'",
+      "a": "'statistical patterns rather than genuine agency' (Use 'rather than' to contrast alternatives.)"
+    },
+    {
+      "id": "fc_e7",
+      "deck": "EAP-Fixes",
+      "q": "Fix this A3 citation error: (Jin et al., 2026) where authors are Jin & Wang",
+      "a": "(Jin and Wang, 2026) - Harvard uses 'et al.' ONLY for 3 or more authors, never for 2!"
+    },
+    {
+      "id": "fc_e8",
+      "deck": "EAP-Fixes",
+      "q": "Fix register: 'release instructors from annoying work'",
+      "a": "'free instructors from routine administrative tasks' (Avoid informal adjectives like 'annoying' in academic writing.)"
+    },
+    {
+      "id": "fc_e9",
+      "deck": "EAP-Fixes",
+      "q": "Fix comma splice: 'offers speed, however, costs are high.'",
+      "a": "'offers speed; however, costs are high.' (Put a period or semicolon before 'however,' between two full clauses.)"
+    },
+    {
+      "id": "fc_e10",
+      "deck": "EAP-Fixes",
+      "q": "Fix A3 phrase: 'harms for students relationships'",
+      "a": "'harms student-teacher relationships' ('Harm' is transitive - no preposition 'for'.)"
+    },
+    {
+      "id": "fc_e11",
+      "deck": "EAP-Fixes",
+      "q": "Fix A3 phrase: 'the future lies down not in replacing'",
+      "a": "'the future lies not in replacing' ('lie in' = consists of; 'lie down' = physical posture.)"
+    },
+    {
+      "id": "fc_e12",
+      "deck": "EAP-Fixes",
+      "q": "HWU A3 Essay: Word count & solution limits?",
+      "a": "1,000 words (+/- 10% = 900-1,100), excluding References; 1 problem, 1-3 solutions, min 3 English scholarly sources."
+    },
+    {
+      "id": "fc_e13",
+      "deck": "EAP-Fixes",
+      "q": "What makes a source credible (unlike Arctic Journal)?",
+      "a": "Peer-reviewed journal, clear DOI, reputable publisher (IEEE, Springer, Oxford, Elsevier), indexed in Scopus/Web of Science."
+    },
+    {
+      "id": "fc_e14",
+      "deck": "EAP-Fixes",
+      "q": "How does a 'Grade A' paragraph achieve cohesion (Canvas rubric)?",
+      "a": "General-to-specific flow + familiar-to-new progression using summarizing noun phrases ('This limitation...') + signposting."
+    },
+    {
+      "id": "fc_e15",
+      "deck": "EAP-Fixes",
+      "q": "Why did A1 Definition lose 5/10 pts ('Partly')?",
+      "a": "Definition was imprecise and examples listed educational games (Kahoot) instead of game-development processes (prototyping, testing, iteration)."
+    },
+    {
+      "id": "fc_e16",
+      "deck": "EAP-Fixes",
+      "q": "Harvard rule for 3+ authors in-text?",
+      "a": "First author surname + 'et al.', year. Example: (Barrios Tao et al., 2019). List ALL authors in the Reference list."
+    },
+    {
+      "id": "fc_a1",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'mitigate' (v)",
+      "a": "Make a problem or harm less severe (e.g., 'mitigate the risk of algorithmic bias')."
+    },
+    {
+      "id": "fc_a2",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'feasible' (adj)",
+      "a": "Possible and practical to do easily or conveniently (syn: viable)."
+    },
+    {
+      "id": "fc_a3",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'inherent' (adj)",
+      "a": "Existing as a permanent, essential part of something (e.g., 'inherent limitations of AI')."
+    },
+    {
+      "id": "fc_a4",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'negligible' (adj)",
+      "a": "So small or unimportant as to be safely ignored (common in Physics labs!)."
+    },
+    {
+      "id": "fc_a5",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'empirical' (adj)",
+      "a": "Based on observation, experiments, or real data rather than theory alone."
+    },
+    {
+      "id": "fc_a6",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'implement' (v)",
+      "a": "Put a decision, plan, or system into practical effect."
+    },
+    {
+      "id": "fc_a7",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'subsequent' (adj)",
+      "a": "Coming after something in time; following."
+    },
+    {
+      "id": "fc_a8",
+      "deck": "AWL-B1+",
+      "q": "AWL: 'substantial' (adj)",
+      "a": "Large in amount, value, or importance (academic upgrade for 'big')."
+    },
+    {
+      "id": "fc_p1",
+      "deck": "Physics",
+      "q": "State all 4 SUVAT equations",
+      "a": "v = u+at | s = ut + 0.5at^2 | v^2 = u^2 + 2as | s = 0.5(u+v)t"
+    },
+    {
+      "id": "fc_p2",
+      "deck": "Physics",
+      "q": "Convert 72 km/h to m/s",
+      "a": "72 / 3.6 = 20 m/s."
+    },
+    {
+      "id": "fc_p3",
+      "deck": "Physics",
+      "q": "Formula for Kinetic Energy & Work Done",
+      "a": "KE = 0.5 * m * v^2  |  W = F * s * cos(theta) (both in Joules, J)."
+    },
+    {
+      "id": "fc_p4",
+      "deck": "Physics",
+      "q": "How do resistors combine in series vs parallel?",
+      "a": "Series: R_t = R1 + R2. Parallel: 1/R_t = 1/R1 + 1/R2 (smaller than smallest R!)."
+    },
+    {
+      "id": "fc_p5",
+      "deck": "Physics",
+      "q": "Newton's 3rd Law action-reaction pair rule",
+      "a": "Equal magnitude, opposite direction, acting on TWO DIFFERENT objects."
+    },
+    {
+      "id": "fc_p6",
+      "deck": "Physics",
+      "q": "What is the wave speed equation?",
+      "a": "v = f * lambda (f in Hz, lambda in m, v in m/s). Period T = 1/f."
+    },
+    {
+      "id": "fc_p7",
+      "deck": "Physics",
+      "q": "Difference between systematic & random error?",
+      "a": "Systematic shifts all readings the same way (calibration offset). Random scatters around the true value (reduced by averaging)."
+    },
+    {
+      "id": "fc_p8",
+      "deck": "Physics",
+      "q": "Unit of Power in SI base terms?",
+      "a": "1 Watt (W) = 1 J/s = 1 N*m/s = 1 kg*m^2/s^3."
+    },
+    {
+      "id": "fc_m1",
+      "deck": "Maths",
+      "q": "Derivative of u*v (Product Rule)?",
+      "a": "(u*v)' = u'*v + u*v'"
+    },
+    {
+      "id": "fc_m2",
+      "deck": "Maths",
+      "q": "Derivative of u/v (Quotient Rule)?",
+      "a": "(u/v)' = (u'*v - u*v') / v^2"
+    },
+    {
+      "id": "fc_m3",
+      "deck": "Maths",
+      "q": "Derivative of ln(x) and e^(3x)?",
+      "a": "d/dx[ln(x)] = 1/x  |  d/dx[e^(3x)] = 3*e^(3x) (Chain Rule)."
+    },
+    {
+      "id": "fc_m4",
+      "deck": "Maths",
+      "q": "Exact value of sin(pi/3) and cos(pi/4)?",
+      "a": "sin(60 deg) = sqrt(3)/2  |  cos(45 deg) = sqrt(2)/2."
+    },
+    {
+      "id": "fc_m5",
+      "deck": "Maths",
+      "q": "Logarithm change-of-base formula?",
+      "a": "log_b(x) = ln(x) / ln(b) (or log10(x) / log10(b))."
+    },
+    {
+      "id": "fc_m6",
+      "deck": "Maths",
+      "q": "Second derivative test for stationary points (f'(x)=0)?",
+      "a": "f''(x) > 0 => local minimum; f''(x) < 0 => local maximum; f''(x) = 0 => inconclusive."
+    },
+    {
+      "id": "fc_m7",
+      "deck": "Maths",
+      "q": "De Morgan's Law for NOT(A AND B)?",
+      "a": "(NOT A) OR (NOT B)."
+    },
+    {
+      "id": "fc_m8",
+      "deck": "Maths",
+      "q": "Integral of 1/x dx?",
+      "a": "ln|x| + C (power rule fails when n = -1)."
+    },
+    {
+      "id": "fc_c1",
+      "deck": "ICT",
+      "q": "Convert decimal 45 to binary & hex",
+      "a": "45 = 32+8+4+1 = 101101 (base 2) = 0x2D (base 16)."
+    },
+    {
+      "id": "fc_c2",
+      "deck": "ICT",
+      "q": "Time complexity of Binary Search vs Merge Sort?",
+      "a": "Binary Search: O(log n). Merge Sort: O(n log n) worst-case."
+    },
+    {
+      "id": "fc_c3",
+      "deck": "ICT",
+      "q": "Why do real-time games (VALORANT) prefer UDP over TCP?",
+      "a": "Lower latency - no handshake or waiting to retransmit old lost packets; fresh game-state packets matter more."
+    },
+    {
+      "id": "fc_c4",
+      "deck": "ICT",
+      "q": "Two's complement: 8-bit signed integer range?",
+      "a": "-128 to +127. To negate: invert all bits, then add 1."
+    },
+    {
+      "id": "fc_c5",
+      "deck": "ICT",
+      "q": "CPU Fetch-Decode-Execute order?",
+      "a": "PC -> MAR -> RAM -> MDR -> CIR -> Control Unit decodes -> ALU executes -> increment PC."
+    },
+    {
+      "id": "fc_c6",
+      "deck": "ICT",
+      "q": "HTTP 401 vs HTTP 403?",
+      "a": "401 Unauthorized = not logged in / invalid credentials. 403 Forbidden = authenticated, but no permission."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "subj": "EAP",
+      "q": "Which in-text citation is CORRECT in Harvard style for a paper by H. Jin and S. Wang (2026)?",
+      "opts": [
+        "(Jin et al., 2026)",
+        "(Jin and Wang, 2026)",
+        "(Jin, Wang 2026)",
+        "(H. Jin & S. Wang, 2026)"
+      ],
+      "ans": 1,
+      "exp": "Harvard uses BOTH surnames joined by 'and' for 2 authors. Reserve 'et al.' strictly for 3 or more authors (your A3 tutor specifically flagged this!)."
+    },
+    {
+      "id": "q2",
+      "subj": "EAP",
+      "q": "Choose the grammatically accurate academic rewrite of: 'Game developers builds a games.'",
+      "opts": [
+        "Game developer build a games.",
+        "Game developers build games.",
+        "Game developers builds games.",
+        "The game developers is building a game."
+      ],
+      "ans": 1,
+      "exp": "Plural noun 'developers' takes base verb 'build', and countable plural 'games' never takes 'a'."
+    },
+    {
+      "id": "q3",
+      "subj": "EAP",
+      "q": "Which sentence has NO comma splice error?",
+      "opts": [
+        "AI saves time, however, it lacks moral agency.",
+        "AI saves time; however, it lacks moral agency.",
+        "AI saves time however, it lacks moral agency.",
+        "AI saves time, it lacks moral agency."
+      ],
+      "ans": 1,
+      "exp": "Use a semicolon (;) or period (.) before 'however,' when connecting two independent clauses."
+    },
+    {
+      "id": "q4",
+      "subj": "EAP",
+      "q": "Which replaces 'machine learning models surpass at automating'?",
+      "opts": [
+        "models excel at automating",
+        "models exceed at automating",
+        "models beat at automating",
+        "models over at automating"
+      ],
+      "ans": 0,
+      "exp": "'Excel at + -ing' is the standard academic collocation."
+    },
+    {
+      "id": "q5",
+      "subj": "EAP",
+      "q": "Under the HWU Assignment 3 requirements, what is the allowed word count (excluding references)?",
+      "opts": [
+        "500 - 700 words",
+        "800 - 1,000 words",
+        "900 - 1,100 words (1,000 +/- 10%)",
+        "1,200 - 1,500 words"
+      ],
+      "ans": 2,
+      "exp": "Also my writings.txt specifies 1,000 words +/- 10%, references list excluded."
+    },
+    {
+      "id": "q6",
+      "subj": "EAP",
+      "q": "Why did your Assignment 3 tutor warn against citing the Arctic Journal article?",
+      "opts": [
+        "It was published in Russian",
+        "It had uncertain scholarly credibility",
+        "It had too many authors",
+        "It was published after 2020"
+      ],
+      "ans": 1,
+      "exp": "Feedback 3 noted Arctic Journal has uncertain scholarly credibility; stick to indexed, peer-reviewed journals with DOIs."
+    },
+    {
+      "id": "q7",
+      "subj": "EAP",
+      "q": "Which word fixes 'harms for student-teacher relationships'?",
+      "opts": [
+        "harms to student-teacher relationships",
+        "harms student-teacher relationships",
+        "harms with student-teacher relationships",
+        "harms at student-teacher relationships"
+      ],
+      "ans": 1,
+      "exp": "'Harm' is a transitive verb; it takes a direct object with no preposition."
+    },
+    {
+      "id": "q8",
+      "subj": "EAP",
+      "q": "Which phrase best achieves paragraph-level cohesion under the Grade A Canvas rubric?",
+      "opts": [
+        "Also another thing is...",
+        "This limitation demonstrates that...",
+        "Anyway moving on...",
+        "And I think that..."
+      ],
+      "ans": 1,
+      "exp": "Summarizing noun phrases ('This limitation...', 'Such an approach...') directly connect familiar to new ideas."
+    },
+    {
+      "id": "q9",
+      "subj": "Physics",
+      "q": "A car accelerates from rest at 2 m/s^2 for 5 s. Distance travelled?",
+      "opts": [
+        "10 m",
+        "25 m",
+        "50 m",
+        "100 m"
+      ],
+      "ans": 1,
+      "exp": "s = u*t + 0.5*a*t^2 = 0 + 0.5 * 2 * 25 = 25 m."
+    },
+    {
+      "id": "q10",
+      "subj": "Physics",
+      "q": "Two 6-ohm resistors are connected in parallel. Equivalent resistance?",
+      "opts": [
+        "12 ohms",
+        "6 ohms",
+        "3 ohms",
+        "1 ohm"
+      ],
+      "ans": 2,
+      "exp": "1/R = 1/6 + 1/6 = 2/6 -> R = 3 ohms."
+    },
+    {
+      "id": "q11",
+      "subj": "Physics",
+      "q": "Work done by gravity on a book sliding across a flat horizontal table?",
+      "opts": [
+        "m*g*s",
+        "-m*g*s",
+        "0 J",
+        "0.5*m*v^2"
+      ],
+      "ans": 2,
+      "exp": "Angle between gravity (down) and displacement (horizontal) is 90 deg; cos(90) = 0."
+    },
+    {
+      "id": "q12",
+      "subj": "Physics",
+      "q": "Convert 36 km/h to m/s:",
+      "opts": [
+        "10 m/s",
+        "12 m/s",
+        "18 m/s",
+        "129.6 m/s"
+      ],
+      "ans": 0,
+      "exp": "36 / 3.6 = 10 m/s."
+    },
+    {
+      "id": "q13",
+      "subj": "Maths",
+      "q": "Derivative of f(x) = x^2 * sin(x)?",
+      "opts": [
+        "2x * cos(x)",
+        "2x*sin(x) + x^2*cos(x)",
+        "2x*sin(x) - x^2*cos(x)",
+        "x^2*cos(x)"
+      ],
+      "ans": 1,
+      "exp": "Product Rule: u'*v + u*v' = 2x*sin(x) + x^2*cos(x)."
+    },
+    {
+      "id": "q14",
+      "subj": "Maths",
+      "q": "If f'(c) = 0 and f''(c) < 0, the point x = c is a:",
+      "opts": [
+        "Local minimum",
+        "Local maximum",
+        "Vertical asymptote",
+        "Zero root"
+      ],
+      "ans": 1,
+      "exp": "Negative second derivative means concave down, so x = c is a local maximum."
+    },
+    {
+      "id": "q15",
+      "subj": "Maths",
+      "q": "Evaluate log_2(32):",
+      "opts": [
+        "4",
+        "5",
+        "6",
+        "16"
+      ],
+      "ans": 1,
+      "exp": "2^5 = 32, so log_2(32) = 5."
+    },
+    {
+      "id": "q16",
+      "subj": "Maths",
+      "q": "By De Morgan's Law, NOT(A OR B) equals:",
+      "opts": [
+        "(NOT A) OR (NOT B)",
+        "(NOT A) AND (NOT B)",
+        "A AND B",
+        "NOT(A AND B)"
+      ],
+      "ans": 1,
+      "exp": "Negating OR flips it to AND of the negations."
+    },
+    {
+      "id": "q17",
+      "subj": "ICT",
+      "q": "What is hexadecimal 0x1F in decimal?",
+      "opts": [
+        "15",
+        "25",
+        "31",
+        "32"
+      ],
+      "ans": 2,
+      "exp": "1*16 + 15 = 31."
+    },
+    {
+      "id": "q18",
+      "subj": "ICT",
+      "q": "Worst-case time complexity of searching a sorted array with Binary Search?",
+      "opts": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n log n)"
+      ],
+      "ans": 1,
+      "exp": "Each step cuts the remaining search interval in half -> O(log n)."
+    },
+    {
+      "id": "q19",
+      "subj": "ICT",
+      "q": "Which protocol does VALORANT use for fast real-time player position updates?",
+      "opts": [
+        "FTP",
+        "SMTP",
+        "TCP",
+        "UDP"
+      ],
+      "ans": 3,
+      "exp": "UDP minimizes latency by skipping handshakes and retransmission stalls."
+    },
+    {
+      "id": "q20",
+      "subj": "ICT",
+      "q": "HTTP status code for 'You are logged in, but lack permission for this resource':",
+      "opts": [
+        "401",
+        "403",
+        "404",
+        "502"
+      ],
+      "ans": 1,
+      "exp": "403 Forbidden means authenticated but unauthorized; 401 means unauthenticated."
+    }
+  ],
+  "leetcode": [
+    {
+      "id": "lc_1",
+      "num": 1,
+      "title": "Two Sum",
+      "diff": "Easy",
+      "topic": "Hash Map",
+      "url": "https://leetcode.com/problems/two-sum/"
+    },
+    {
+      "id": "lc_20",
+      "num": 20,
+      "title": "Valid Parentheses",
+      "diff": "Easy",
+      "topic": "Stack",
+      "url": "https://leetcode.com/problems/valid-parentheses/"
+    },
+    {
+      "id": "lc_21",
+      "num": 21,
+      "title": "Merge Two Sorted Lists",
+      "diff": "Easy",
+      "topic": "Linked List",
+      "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+    },
+    {
+      "id": "lc_121",
+      "num": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "diff": "Easy",
+      "topic": "Sliding Window",
+      "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    },
+    {
+      "id": "lc_125",
+      "num": 125,
+      "title": "Valid Palindrome",
+      "diff": "Easy",
+      "topic": "Two Pointers",
+      "url": "https://leetcode.com/problems/valid-palindrome/"
+    },
+    {
+      "id": "lc_217",
+      "num": 217,
+      "title": "Contains Duplicate",
+      "diff": "Easy",
+      "topic": "Hash Set",
+      "url": "https://leetcode.com/problems/contains-duplicate/"
+    },
+    {
+      "id": "lc_242",
+      "num": 242,
+      "title": "Valid Anagram",
+      "diff": "Easy",
+      "topic": "Hash Map",
+      "url": "https://leetcode.com/problems/valid-anagram/"
+    },
+    {
+      "id": "lc_704",
+      "num": 704,
+      "title": "Binary Search",
+      "diff": "Easy",
+      "topic": "Binary Search",
+      "url": "https://leetcode.com/problems/binary-search/"
+    },
+    {
+      "id": "lc_206",
+      "num": 206,
+      "title": "Reverse Linked List",
+      "diff": "Easy",
+      "topic": "Linked List",
+      "url": "https://leetcode.com/problems/reverse-linked-list/"
+    },
+    {
+      "id": "lc_226",
+      "num": 226,
+      "title": "Invert Binary Tree",
+      "diff": "Easy",
+      "topic": "Trees",
+      "url": "https://leetcode.com/problems/invert-binary-tree/"
+    },
+    {
+      "id": "lc_104",
+      "num": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "diff": "Easy",
+      "topic": "Trees",
+      "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+    },
+    {
+      "id": "lc_70",
+      "num": 70,
+      "title": "Climbing Stairs",
+      "diff": "Easy",
+      "topic": "DP",
+      "url": "https://leetcode.com/problems/climbing-stairs/"
+    },
+    {
+      "id": "lc_136",
+      "num": 136,
+      "title": "Single Number",
+      "diff": "Easy",
+      "topic": "Bit Manipulation",
+      "url": "https://leetcode.com/problems/single-number/"
+    },
+    {
+      "id": "lc_191",
+      "num": 191,
+      "title": "Number of 1 Bits",
+      "diff": "Easy",
+      "topic": "Bit Manipulation",
+      "url": "https://leetcode.com/problems/number-of-1-bits/"
+    },
+    {
+      "id": "lc_49",
+      "num": 49,
+      "title": "Group Anagrams",
+      "diff": "Medium",
+      "topic": "Hash Map",
+      "url": "https://leetcode.com/problems/group-anagrams/"
+    },
+    {
+      "id": "lc_347",
+      "num": 347,
+      "title": "Top K Frequent Elements",
+      "diff": "Medium",
+      "topic": "Heap / Bucket",
+      "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+    },
+    {
+      "id": "lc_238",
+      "num": 238,
+      "title": "Product of Array Except Self",
+      "diff": "Medium",
+      "topic": "Arrays",
+      "url": "https://leetcode.com/problems/product-of-array-except-self/"
+    },
+    {
+      "id": "lc_15",
+      "num": 15,
+      "title": "3Sum",
+      "diff": "Medium",
+      "topic": "Two Pointers",
+      "url": "https://leetcode.com/problems/3sum/"
+    },
+    {
+      "id": "lc_3",
+      "num": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "diff": "Medium",
+      "topic": "Sliding Window",
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    },
+    {
+      "id": "lc_53",
+      "num": 53,
+      "title": "Maximum Subarray",
+      "diff": "Medium",
+      "topic": "Kadane / DP",
+      "url": "https://leetcode.com/problems/maximum-subarray/"
+    }
+  ],
+  "training": {
+    "rotation": [
+      {
+        "id": "wo_push",
+        "name": "Workout A - Upper Push & Core",
+        "safeDuringHealing": true,
+        "exercises": [
+          "Decline push-ups (feet on stairs): 4 x 10-15",
+          "Standard push-ups: 3 x 12-20",
+          "Pike push-ups (shoulders): 3 x 8-12",
+          "Chair / bed bench dips: 3 x 12-15",
+          "Forearm plank holds: 3 x 45-60 sec"
+        ]
+      },
+      {
+        "id": "wo_pull",
+        "name": "Workout B - Upper Pull & Biceps",
+        "safeDuringHealing": false,
+        "healingNote": "Finger Healing Mode is ON: Skip bare stair-ledge hanging until erased finger skin is 100% closed! Substitute with zero-grip core, wall angels & light treadmill below.",
+        "healingAlt": [
+          "Wall angels / scapular squeezes (no grip): 3 x 15",
+          "Prone Y-T-W floor raises (upper back): 3 x 12 each",
+          "Hollow body holds (core): 3 x 30-40 sec",
+          "Superman back extensions: 3 x 15",
+          "20 min treadmill incline walk"
+        ],
+        "exercises": [
+          "Padded stair-ledge pull-ups (thick towel/foam!): 4 x Max",
+          "Chin-ups (neutral/supinated padded grip): 3 x Max",
+          "Slow 4-second negative pull-ups: 3 x 5",
+          "Lying or hanging leg raises: 3 x 12-15"
+        ]
+      },
+      {
+        "id": "wo_legs",
+        "name": "Workout C - Legs & Conditioning",
+        "safeDuringHealing": true,
+        "exercises": [
+          "Bulgarian split squats (back foot on stair): 4 x 10-12/leg",
+          "Bodyweight squats (controlled tempo): 4 x 20",
+          "Walking lunges: 3 x 12/leg",
+          "Single-leg stair calf raises: 4 x 15",
+          "Treadmill incline walk or intervals: 15-20 min"
+        ]
+      },
+      {
+        "id": "wo_dance",
+        "name": "Active Recovery - Dance & Flexibility",
+        "safeDuringHealing": true,
+        "exercises": [
+          "Warm-up bounce, groove & rhythm isolation: 5 min",
+          "Footwork / choreography combo drills: 20-30 min",
+          "Hamstring, hip flexor, chest & thoracic stretching: 15 min"
+        ]
+      }
+    ],
+    "benchmarkKeys": [
+      {
+        "id": "pushups",
+        "label": "Max Clean Push-Ups (reps)"
+      },
+      {
+        "id": "pullups",
+        "label": "Padded Stair Pull-Ups (reps)"
+      },
+      {
+        "id": "plank",
+        "label": "Plank Hold (seconds)"
+      },
+      {
+        "id": "bss",
+        "label": "Bulgarian Split Squats (reps/leg)"
+      },
+      {
+        "id": "treadmill",
+        "label": "Treadmill Run / Walk (min)"
+      },
+      {
+        "id": "flex",
+        "label": "Toe-Touch Distance (cm, 0 = palms)"
+      }
+    ]
+  },
+  "calendarEvents": [
+    {
+      "start": "2026-09-01",
+      "end": "2026-09-04",
+      "title": "Orientation Week (Semester I)",
+      "type": "Studies"
+    },
+    {
+      "start": "2026-09-01",
+      "end": "2026-09-11",
+      "title": "Kazakhstan Module Part 1 (Group 103)",
+      "type": "Studies"
+    },
+    {
+      "start": "2026-09-14",
+      "end": "2026-12-04",
+      "title": "Heriot-Watt Module Studies (Semester I)",
+      "type": "Studies"
+    },
+    {
+      "start": "2026-10-12",
+      "end": "2026-10-16",
+      "title": "Midterm Assessment I (Sem I)",
+      "type": "Exams"
+    },
+    {
+      "start": "2026-11-23",
+      "end": "2026-11-27",
+      "title": "Midterm Assessment II (Sem I)",
+      "type": "Exams"
+    },
+    {
+      "start": "2026-11-30",
+      "end": "2026-12-11",
+      "title": "Kazakhstan Module Part 2 (Group 103)",
+      "type": "Studies"
+    },
+    {
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "title": "Winter Examination Session (Interim Assessment)",
+      "type": "Exams"
+    },
+    {
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "title": "Independence Day (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "title": "Project Love Story Presentation Target",
+      "type": "Personal"
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2027-01-01",
+      "title": "Winter Holidays (official break)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "title": "New Year (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "title": "Semester II Orientation & Academic Practice",
+      "type": "Studies"
+    },
+    {
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "title": "Orthodox Christmas (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-01-11",
+      "end": "2027-07-02",
+      "title": "Heriot-Watt Module Theoretical Studies (Sem II)",
+      "type": "Studies"
+    },
+    {
+      "start": "2027-03-08",
+      "end": "2027-03-08",
+      "title": "International Women's Day (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-03-08",
+      "end": "2027-03-12",
+      "title": "Midterm Assessment I (Sem II)",
+      "type": "Exams"
+    },
+    {
+      "start": "2027-03-21",
+      "end": "2027-03-23",
+      "title": "Nauryz (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-03-22",
+      "end": "2027-03-26",
+      "title": "Spring / Nauryz Holidays",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-04-05",
+      "end": "2027-04-09",
+      "title": "Interim Assessment I (Module A Exam)",
+      "type": "Exams"
+    },
+    {
+      "start": "2027-05-01",
+      "end": "2027-05-01",
+      "title": "Unity Day (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-05-03",
+      "end": "2027-05-14",
+      "title": "May Holidays",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-05-07",
+      "end": "2027-05-07",
+      "title": "Defender of the Fatherland Day",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-05-09",
+      "end": "2027-05-09",
+      "title": "Victory Day",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-06-14",
+      "end": "2027-06-25",
+      "title": "Midterm Assessment II (Sem II)",
+      "type": "Exams"
+    },
+    {
+      "start": "2027-07-05",
+      "end": "2027-07-09",
+      "title": "Interim Assessment II (Module B Exam)",
+      "type": "Exams"
+    },
+    {
+      "start": "2027-07-06",
+      "end": "2027-07-06",
+      "title": "Capital City Day (Public Holiday)",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-07-12",
+      "end": "2027-08-20",
+      "title": "Summer Semester (if applicable)",
+      "type": "Studies"
+    },
+    {
+      "start": "2027-07-12",
+      "end": "2027-08-31",
+      "title": "Summer Holidays",
+      "type": "Holiday"
+    },
+    {
+      "start": "2027-08-30",
+      "end": "2027-08-30",
+      "title": "Constitution Day (Public Holiday)",
+      "type": "Holiday"
+    }
+  ],
+  "roadmap4yr": [
+    {
+      "year": "Year 1 (2026 - 2027) - NOW",
+      "lang": "Pass Academic English Foundation -> B1+ | Kazakh Group 103",
+      "swe": "Ship Love Story (Dec 20), launch CE101 Rep App MVP, 60+ LeetCode",
+      "life": "Bodyweight + treadmill physique, 15m stretching, dance basics, Cobalt repair"
+    },
+    {
+      "year": "Year 2 (2027 - 2028)",
+      "lang": "Reach B2 English | Start 15m/day Korean (Hangul)",
+      "swe": "Algorithms, OOP, DBs; build 3D/multiplayer game project; 150+ LeetCode",
+      "life": "Progressive strength & flexibility; unlock boxing fundamentals if time allows"
+    },
+    {
+      "year": "Year 3 (2028 - 2029)",
+      "lang": "Reach C1 English | Conversational Korean (TOPIK 2)",
+      "swe": "Summer SWE internship; System Design & game networking; 300+ LeetCode",
+      "life": "Open-source / hackathon portfolio proof & conditioning"
+    },
+    {
+      "year": "Year 4 (2029 - 2030)",
+      "lang": "Professional C1 English + Korean readiness",
+      "swe": "Honours CS dissertation; graduate BSc; apply Riot Games Korea (Seoul)",
+      "life": "Relocation & E-7 work visa readiness"
+    }
+  ],
+  "platformLinks": [
+    {
+      "name": "Oxford EAP B1+ Audio/Video",
+      "url": "https://elt.oup.com/student/oxfordeap/b1plus?cc=gb&selLanguage=en",
+      "desc": "Official OUP resource from your HWU folder"
+    },
+    {
+      "name": "LeetCode Problemset",
+      "url": "https://leetcode.com/problemset/",
+      "desc": "Track your 60 Year 1 target"
+    },
+    {
+      "name": "Khan Academy Physics",
+      "url": "https://www.khanacademy.org/science/physics",
+      "desc": "Visual English physics lectures"
+    },
+    {
+      "name": "Paul's Online Math Notes",
+      "url": "https://tutorial.math.lamar.edu/",
+      "desc": "Clean Calculus I & II worked examples"
+    },
+    {
+      "name": "MIT Missing Semester",
+      "url": "https://missing.csail.mit.edu/",
+      "desc": "Git, shell & CS tooling essentials"
+    },
+    {
+      "name": "Cite Them Right (Harvard)",
+      "url": "https://www.citethemrightonline.com/",
+      "desc": "Verify every Harvard reference"
+    }
+  ],
+  "cvEntries": [
+    "Jun 2026 | RoomCraft3D (Diploma Project): Web-based 3D interior room editor and floor-plan generator (Three.js, HTML/CSS/JS).",
+    "Sep 2026 | Heriot-Watt University Aktobe (BSc CS & Software Engineering): Elected CE101 Student Group Representative (Kazakh Group 103).",
+    "Oct 2026 | Academic Poster Presentation: Deepfake voice and video scam detection (Heriot-Watt EAP Foundation).",
+    "Dec 2026 | Project 'Love Story': End-to-end AI-assisted tribute video edited at 60 FPS in DaVinci Resolve (90% complete, target Dec 20)."
+  ]
+};
+
+    const STORAGE_KEY = "hwu_y1_workspace_v4";
+    const SNAPSHOT_KEY = "hwu_y1_workspace_snapshots_v4";
+    const FB_CONFIG_KEY = "hwu_y1_firebase_config_v4";
+
+    // Safe HTML escaper
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Aktobe date helpers (UTC+5)
+    function aktobeNow() {
+      var now = new Date();
+      var utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      return new Date(utcMs + 5 * 3600000);
+    }
+
+    function fmtDate(d) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function todayISO() {
+      return fmtDate(aktobeNow());
+    }
+
+    function addDaysISO(iso, delta) {
+      var p = iso.split("-");
+      var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + delta));
+      var y = d.getUTCFullYear();
+      var m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      var day = String(d.getUTCDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function daysUntil(targetISO) {
+      var t1 = todayISO().split("-");
+      var t2 = targetISO.split("-");
+      var d1 = Date.UTC(Number(t1[0]), Number(t1[1]) - 1, Number(t1[2]));
+      var d2 = Date.UTC(Number(t2[0]), Number(t2[1]) - 1, Number(t2[2]));
+      return Math.round((d2 - d1) / 86400000);
+    }
+
+    // Default clean state
+    function makeDefaultState() {
+      var msChecks = {};
+      var k;
+      for (k in APP_DATA.defaultPrechecked.milestones) {
+        if (Object.prototype.hasOwnProperty.call(APP_DATA.defaultPrechecked.milestones, k)) {
+          msChecks[k] = true;
+        }
+      }
+      return {
+        version: 4,
+        updatedAt: new Date().toISOString(),
+        theme: "light",
+        capacity: "Moderate",
+        fingerHealing: true,
+        dailyLog: {},
+        milestoneChecks: msChecks,
+        essayChecklist: {},
+        leetcodeSolved: {},
+        leetcodeExtraCount: 0,
+        flashcardsSM2: {},
+        quizAnswers: {},
+        workoutLog: {},
+        danceLog: [],
+        benchmarks: {
+          pushups: [],
+          pullups: [],
+          plank: [],
+          bss: [],
+          treadmill: [],
+          flex: []
+        },
+        reflections: [],
+        ideas: [
+          { id: "id_box", text: "Boxing fundamentals (parked until Year 2 / Summer Break)", date: "2026-12-18" },
+          { id: "id_kor", text: "Hangul & basic Korean 15 min/day (start after B1+ English)", date: "2026-12-18" },
+          { id: "id_3d", text: "3D / multiplayer game-systems project for Riot Games portfolio (Year 2)", date: "2026-12-18" }
+        ]
+      };
+    }
+
+    // Runtime UI state (non-persisted)
+    var ui = {
+      activeTab: "today",
+      selectedDate: todayISO(),
+      studySub: "eap",
+      blurRecall: false,
+      fcDeck: "ALL",
+      fcIndex: 0,
+      fcShowAnswer: false,
+      calFilter: "All",
+      selectedWorkout: "wo_push",
+      restSeconds: 60,
+      restTimer: null,
+      saveTimer: null,
+      toastTimer: null,
+      dictResult: "",
+      dictMode: "dict",
+      syncStatus: "Local Only",
+      fbUserEmail: ""
+    };
+
+    var state = loadState();
+    var fbApp = null;
+    var fbDb = null;
+    var fbAuth = null;
+    var fbUnsub = null;
+    var suppressRemotePush = false;
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return makeDefaultState();
+        var parsed = JSON.parse(raw);
+        var base = makeDefaultState();
+        return Object.assign(base, parsed, {
+          milestoneChecks: Object.assign({}, base.milestoneChecks, parsed.milestoneChecks || {}),
+          benchmarks: Object.assign({}, base.benchmarks, parsed.benchmarks || {})
+        });
+      } catch (e) {
+        return makeDefaultState();
+      }
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(ui.toastTimer);
+      ui.toastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2200);
+    }
+
+    function pushSnapshot(serialized) {
+      try {
+        var arr = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "[]");
+        var stamp = new Date().toISOString();
+        if (arr.length && arr[0].data === serialized) return;
+        arr.unshift({ time: stamp, data: serialized });
+        if (arr.length > 5) arr = arr.slice(0, 5);
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(arr));
+      } catch (e) { /* ignore quota */ }
+    }
+
+    function scheduleSave(reason) {
+      state.updatedAt = new Date().toISOString();
+      var ind = document.getElementById("saveIndicator");
+      if (ind) ind.textContent = "Saving...";
+      clearTimeout(ui.saveTimer);
+      ui.saveTimer = setTimeout(function () {
+        try {
+          var serialized = JSON.stringify(state);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          pushSnapshot(serialized);
+          var t = aktobeNow();
+          var ts = String(t.getHours()).padStart(2, "0") + ":" +
+                   String(t.getMinutes()).padStart(2, "0") + ":" +
+                   String(t.getSeconds()).padStart(2, "0");
+          if (ind) ind.textContent = "Saved locally " + ts + (ui.syncStatus === "Cloud Synced" ? " (Cloud Synced)" : "");
+          if (fbDb && fbAuth && fbAuth.currentUser && !suppressRemotePush) {
+            pushToCloud();
+          }
+        } catch (e) {
+          if (ind) ind.textContent = "Save error (storage full)";
+        }
+      }, 400);
+      if (reason) renderCurrentTab();
+    }
+
+    // Theme
+    function applyTheme() {
+      if (state.theme === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("themeToggleBtn").textContent = "Light Mode";
+      } else {
+        document.body.classList.remove("dark");
+        document.getElementById("themeToggleBtn").textContent = "Dark Mode";
+      }
+    }
+
+    window.toggleTheme = function () {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      scheduleSave(false);
+    };
+
+    // Clock
+    function updateClock() {
+      var now = aktobeNow();
+      var hh = String(now.getHours()).padStart(2, "0");
+      var mm = String(now.getMinutes()).padStart(2, "0");
+      var ss = String(now.getSeconds()).padStart(2, "0");
+      var el = document.getElementById("aktobeClock");
+      if (el) el.textContent = "Aktobe Time: " + hh + ":" + mm + ":" + ss;
+    }
+
+    // Navigation
+    window.switchTab = function (tab) {
+      ui.activeTab = tab;
+      var tabs = ["today", "study", "training", "calendar", "roadmap"];
+      for (var i = 0; i < tabs.length; i++) {
+        var panel = document.getElementById("tab-" + tabs[i]);
+        if (panel) panel.classList.toggle("hidden", tabs[i] !== tab);
+      }
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.toggle("active", btns[j].getAttribute("data-tab") === tab);
+      }
+      renderCurrentTab();
+    };
+
+    function renderCurrentTab() {
+      if (ui.activeTab === "today") renderToday();
+      else if (ui.activeTab === "study") renderStudy();
+      else if (ui.activeTab === "training") renderTraining();
+      else if (ui.activeTab === "calendar") renderCalendar();
+      else if (ui.activeTab === "roadmap") renderRoadmap();
+    }
+
+    // Deterministic progress calculations
+    function milestonePct(ms) {
+      if (ms.linkedType === "leetcode") {
+        var solved = countLeetCodeSolved();
+        return Math.min(100, Math.round((solved / ms.targetCount) * 100));
+      }
+      if (!ms.subtasks || !ms.subtasks.length) return 0;
+      var done = 0;
+      for (var i = 0; i < ms.subtasks.length; i++) {
+        if (state.milestoneChecks[ms.subtasks[i].id]) done++;
+      }
+      return Math.round((done / ms.subtasks.length) * 100);
+    }
+
+    function countLeetCodeSolved() {
+      var c = 0;
+      for (var i = 0; i < APP_DATA.leetcode.length; i++) {
+        if (state.leetcodeSolved[APP_DATA.leetcode[i].id]) c++;
+      }
+      return c + (Number(state.leetcodeExtraCount) || 0);
+    }
+
+    function subjectPrepProgress() {
+      function quizScorePct(subj) {
+        var qs = APP_DATA.quiz.filter(function (q) { return q.subj === subj; });
+        var right = 0;
+        for (var i = 0; i < qs.length; i++) {
+          if (state.quizAnswers[qs[i].id] === qs[i].ans) right++;
+        }
+        return qs.length ? Math.round((right / qs.length) * 100) : 0;
+      }
+      function deckReviewedPct(decks) {
+        var cards = APP_DATA.flashcards.filter(function (c) { return decks.indexOf(c.deck) !== -1; });
+        var rev = 0;
+        for (var i = 0; i < cards.length; i++) {
+          if (state.flashcardsSM2[cards[i].id]) rev++;
+        }
+        return cards.length ? Math.round((rev / cards.length) * 100) : 0;
+      }
+      var eapChecklistDone = 0;
+      var eapTotal = APP_DATA.studySubjects.eap.essayChecklist.length;
+      for (var k = 0; k < eapTotal; k++) {
+        if (state.essayChecklist["ec_" + k]) eapChecklistDone++;
+      }
+      var eapPct = Math.round(quizScorePct("EAP") * 0.4 + deckReviewedPct(["EAP-Fixes", "AWL-B1+"]) * 0.35 + (eapChecklistDone / eapTotal) * 25);
+      var physPct = Math.round(quizScorePct("Physics") * 0.5 + deckReviewedPct(["Physics"]) * 0.5);
+      var mathPct = Math.round(quizScorePct("Maths") * 0.5 + deckReviewedPct(["Maths"]) * 0.5);
+      var ictPct = Math.round(quizScorePct("ICT") * 0.4 + deckReviewedPct(["ICT"]) * 0.3 + Math.min(100, (countLeetCodeSolved() / 20) * 100) * 0.3);
+      return {
+        Physics: physPct,
+        Maths: mathPct,
+        ICT: ictPct,
+        EAP: eapPct
+      };
+    }
+
+    // Filtered daily checklist by capacity
+    function activeDailyItems() {
+      var cap = state.capacity;
+      return APP_DATA.dailyChecklist.filter(function (item) {
+        if (cap === "Light") return item.tier === "Light";
+        if (cap === "Moderate") return item.tier === "Light" || item.tier === "Moderate";
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: TODAY & TASKS
+    // =========================================================================
+    function renderToday() {
+      var el = document.getElementById("tab-today");
+      var isFuture = ui.selectedDate > todayISO();
+      var items = activeDailyItems();
+      var dayMap = state.dailyLog[ui.selectedDate] || {};
+      var doneCount = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (dayMap[items[i].id]) doneCount++;
+      }
+      var pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+      var lsMs = APP_DATA.milestones[0];
+      var lsPct = milestonePct(lsMs);
+      var exMs = APP_DATA.milestones[1];
+      var exPct = milestonePct(exMs);
+
+      var dOrient = daysUntil(APP_DATA.meta.orientationDate);
+      var dClasses = daysUntil(APP_DATA.meta.classesStartDate);
+      var prep = subjectPrepProgress();
+
+      var checklistHTML = "";
+      for (var j = 0; j < items.length; j++) {
+        var it = items[j];
+        var checked = Boolean(dayMap[it.id]);
+        checklistHTML +=
+          '<label class="check-item ' + (checked ? 'checked' : '') + '">' +
+            '<input type="checkbox" ' + (checked ? 'checked ' : '') + (isFuture ? 'disabled ' : '') +
+            'onchange="toggleDaily(\'' + it.id + '\', this.checked)">' +
+            '<span class="ci-text">' + esc(it.label) + '</span>' +
+            '<span class="ci-tag">' + esc(it.cat) + '</span>' +
+          '</label>';
+      }
+
+      var sideQuestsHTML = "";
+      for (var m = 0; m < APP_DATA.milestones.length; m++) {
+        var ms = APP_DATA.milestones[m];
+        var mPct = milestonePct(ms);
+        var subs = "";
+        if (ms.linkedType === "leetcode") {
+          var lcCnt = countLeetCodeSolved();
+          subs = '<div class="muted" style="font-size:12.5px;">Solved: <strong>' + lcCnt + ' / ' + ms.targetCount + '</strong> problems (auto-updated from Study Hub &rarr; ICT &amp; LeetCode).</div>' +
+                 '<div class="mt-8"><button class="btn btn-sm" type="button" onclick="openStudySub(\'ict\')">Open LeetCode Tracker &rarr;</button></div>';
+        } else {
+          for (var s = 0; s < ms.subtasks.length; s++) {
+            var st = ms.subtasks[s];
+            var stDone = Boolean(state.milestoneChecks[st.id]);
+            subs +=
+              '<label class="check-item ' + (stDone ? 'checked' : '') + '" style="padding:4px 6px;">' +
+                '<input type="checkbox" ' + (stDone ? 'checked ' : '') +
+                'onchange="toggleMilestone(\'' + st.id + '\', this.checked)">' +
+                '<span class="ci-text" style="font-size:12.5px;">' + esc(st.text) + '</span>' +
+              '</label>';
+          }
+        }
+        sideQuestsHTML +=
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title" style="font-size:13.5px; margin-bottom:4px;">' +
+              '<span>' + esc(ms.title) + '</span>' +
+              '<span class="chip ' + (mPct === 100 ? 'green' : 'blue') + '">' + mPct + '%</span>' +
+            '</div>' +
+            '<div class="muted" style="font-size:11.5px; margin-bottom:8px;">' + esc(ms.subtitle) + '</div>' +
+            '<div class="prog-track mb-8"><div class="prog-fill ' + (mPct === 100 ? 'green' : '') + '" style="width:' + mPct + '%"></div></div>' +
+            subs +
+          '</div>';
+      }
+
+      var heartSvg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="#ef4444"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+      var checkSvg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#16a34a" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>';
+
+      el.innerHTML =
+        '<div class="grid-main">' +
+          '<div>' +
+            '<div class="card">' +
+              '<div class="flex-between">' +
+                '<div>' +
+                  '<h2 style="margin:0; font-size:17px;">' + esc(APP_DATA.meta.holidayBannerTitle) + ' &middot; ' + esc(APP_DATA.meta.holidayWindowLabel) + '</h2>' +
+                  '<div class="chips">' +
+                    '<span class="chip blue">Orientation: Jan 4 (' + (dOrient >= 0 ? dOrient + 'd' : 'Started') + ')</span>' +
+                    '<span class="chip blue">Sem II Classes: Jan 11 (' + (dClasses >= 0 ? dClasses + 'd' : 'Active') + ')</span>' +
+                    '<span class="chip">No university timetable during holidays</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="date-nav">' +
+                  '<button class="btn btn-sm" type="button" onclick="shiftDate(-1)">&larr;</button>' +
+                  '<button class="btn btn-sm" type="button" onclick="jumpToday()">' + (ui.selectedDate === todayISO() ? 'Today' : esc(ui.selectedDate)) + '</button>' +
+                  '<button class="btn btn-sm" type="button" onclick="shiftDate(1)">&rarr;</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="banner-row">' +
+                '<div class="stat-banner">' +
+                  '<div class="sb-icon">' + heartSvg + '</div>' +
+                  '<div>' +
+                    '<div class="sb-title">Love Story for Parents: ' + lsPct + '% Complete</div>' +
+                    '<div class="sb-desc">' + (lsPct < 100 ? 'Final step: Present finished tribute to Mom &amp; Dad' : 'Completed &amp; presented!') + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="stat-banner done">' +
+                  '<div class="sb-icon">' + checkSvg + '</div>' +
+                  '<div>' +
+                    '<div class="sb-title">Semester I Winter Exams: ' + exPct + '% Completed</div>' +
+                    '<div class="sb-desc">Interim Assessment done &ndash; ready for Sem II prep</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-title">' +
+                '<span>Daily Holiday Checklist (' + doneCount + '/' + items.length + ' completed)</span>' +
+                '<span class="chip ' + (pct === 100 ? 'green' : 'blue') + '">' + pct + '%</span>' +
+              '</div>' +
+              (isFuture ? '<div class="callout amber">Future dates are locked to keep tracking honest. Switch back to Today or a past date.</div>' : '') +
+              '<div class="prog-track mb-12"><div class="prog-fill ' + (pct === 100 ? 'green' : '') + '" style="width:' + pct + '%"></div></div>' +
+              checklistHTML +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-title"><span>Holiday Deliverables &amp; Year 1 Milestones</span></div>' +
+              '<div class="grid-2">' + sideQuestsHTML + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          // Sidebar
+          '<div>' +
+            '<div class="card">' +
+              '<div class="card-title" style="font-size:14px;">Capacity &amp; Health</div>' +
+              '<div class="seg-group" style="width:100%; justify-content:space-between;">' +
+                ['Full', 'Moderate', 'Light'].map(function (cap) {
+                  return '<button class="seg-btn ' + (state.capacity === cap ? 'active' : '') + '" style="flex:1;" type="button" onclick="setCapacity(\'' + cap + '\')">' + cap + '</button>';
+                }).join("") +
+              '</div>' +
+              '<div class="muted mt-8" style="font-size:12px;">' +
+                (state.capacity === 'Light' ? 'Light mode: essential streak items only (family, EAP, cards, stretch).' :
+                 state.capacity === 'Moderate' ? 'Moderate mode: balanced holiday prep &amp; recovery.' :
+                 'Full mode: all holiday prep, coding, dance &amp; garage blocks.') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-title" style="font-size:14px;">Finger Healing Mode</div>' +
+              '<div class="flex-between">' +
+                '<span class="chip ' + (state.fingerHealing ? 'amber' : 'green') + '">' + (state.fingerHealing ? 'ON &ndash; Protect skin' : 'OFF &ndash; Cleared') + '</span>' +
+                '<button class="btn btn-sm" type="button" onclick="toggleFingerHealing()">' + (state.fingerHealing ? 'Mark Healed' : 'Turn ON') + '</button>' +
+              '</div>' +
+              '<div class="muted mt-8" style="font-size:12px;">' +
+                (state.fingerHealing ? 'Avoid bare stair-ledge pull-ups until erased skin fully closes. Training tab auto-switches Pull Day to zero-grip exercises.' : 'Use a thick folded towel or foam padding over the stair ledge for every pull-up session.') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-title" style="font-size:14px;"><span>Semester II Prep Progress</span><button class="btn btn-sm" type="button" onclick="switchTab(\'study\')">Study &rarr;</button></div>' +
+              ['Physics', 'Maths', 'ICT', 'EAP'].map(function (sub) {
+                return '<div class="prog-row">' +
+                  '<div class="prog-label"><span>' + sub + '</span><span class="mono">' + prep[sub] + '%</span></div>' +
+                  '<div class="prog-track"><div class="prog-fill" style="width:' + prep[sub] + '%"></div></div>' +
+                '</div>';
+              }).join("") +
+              '<div class="muted mt-8" style="font-size:11.5px;">Computed automatically from flashcards reviewed, quiz scores, LeetCode solved &amp; EAP checklist.</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-title" style="font-size:14px;">Quick Dictionary &amp; Wiki Lookup</div>' +
+              '<div class="flex-row">' +
+                '<input type="text" id="quickLookupInput" placeholder="Enter English word or topic..." onkeydown="if(event.key===\'Enter\') runLookup(\'dict\', this.id)">' +
+              '</div>' +
+              '<div class="flex-row mt-8">' +
+                '<button class="btn btn-sm btn-primary" type="button" onclick="runLookup(\'dict\', \'quickLookupInput\')">Dictionary</button>' +
+                '<button class="btn btn-sm" type="button" onclick="runLookup(\'wiki\', \'quickLookupInput\')">Wikipedia</button>' +
+              '</div>' +
+              (ui.dictResult ? '<div class="lookup-res">' + ui.dictResult + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    window.toggleDaily = function (id, checked) {
+      if (ui.selectedDate > todayISO()) return;
+      if (!state.dailyLog[ui.selectedDate]) state.dailyLog[ui.selectedDate] = {};
+      if (checked) state.dailyLog[ui.selectedDate][id] = true;
+      else delete state.dailyLog[ui.selectedDate][id];
+      scheduleSave(true);
+    };
+
+    window.toggleMilestone = function (subId, checked) {
+      if (checked) state.milestoneChecks[subId] = true;
+      else delete state.milestoneChecks[subId];
+      scheduleSave(true);
+    };
+
+    window.shiftDate = function (delta) {
+      ui.selectedDate = addDaysISO(ui.selectedDate, delta);
+      renderToday();
+    };
+
+    window.jumpToday = function () {
+      ui.selectedDate = todayISO();
+      renderToday();
+    };
+
+    window.setCapacity = function (cap) {
+      state.capacity = cap;
+      scheduleSave(true);
+    };
+
+    window.toggleFingerHealing = function () {
+      state.fingerHealing = !state.fingerHealing;
+      showToast(state.fingerHealing ? "Finger Healing Mode ON" : "Pull-ups unlocked (use padding!)");
+      scheduleSave(true);
+    };
+
+    window.openStudySub = function (sub) {
+      ui.studySub = sub;
+      switchTab("study");
+    };
+
+    window.runLookup = function (mode, inputId) {
+      var input = document.getElementById(inputId || (ui.activeTab === "study" ? "studyLookupInput" : "quickLookupInput"));
+      if (!input) return;
+      var q = input.value.trim();
+      if (!q) return;
+      ui.dictMode = mode;
+      ui.dictResult = "Searching " + (mode === "dict" ? "Dictionary API" : "Wikipedia") + "...";
+      renderCurrentTab();
+
+      if (mode === "dict") {
+        fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(q))
+          .then(function (r) { if (!r.ok) throw new Error("Word not found"); return r.json(); })
+          .then(function (data) {
+            var entry = data[0];
+            var html = '<strong>' + esc(entry.word) + '</strong> ' + (entry.phonetic ? '<span class="muted mono">' + esc(entry.phonetic) + '</span>' : '');
+            var meanings = (entry.meanings || []).slice(0, 2);
+            for (var i = 0; i < meanings.length; i++) {
+              html += '<div class="mt-8"><span class="chip">' + esc(meanings[i].partOfSpeech) + '</span>';
+              var defs = (meanings[i].definitions || []).slice(0, 2);
+              for (var d = 0; d < defs.length; d++) {
+                html += '<div style="margin-top:4px;">&bull; ' + esc(defs[d].definition) + '</div>';
+                if (defs[d].example) html += '<div class="muted" style="font-style:italic; margin-left:10px;">"' + esc(defs[d].example) + '"</div>';
+              }
+              html += '</div>';
+            }
+            ui.dictResult = html;
+            renderCurrentTab();
+          })
+          .catch(function (err) {
+            ui.dictResult = '<span class="muted">' + esc(err.message || "Lookup failed (offline?)") + '</span>';
+            renderCurrentTab();
+          });
+      } else {
+        fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(q))
+          .then(function (r) { if (!r.ok) throw new Error("Article not found"); return r.json(); })
+          .then(function (data) {
+            ui.dictResult = '<strong>' + esc(data.title) + '</strong><p style="margin:6px 0;">' + esc(data.extract || "No summary available.") + '</p>' +
+              (data.content_urls && data.content_urls.desktop ? '<a target="_blank" rel="noopener" href="' + esc(data.content_urls.desktop.page) + '">Open on Wikipedia &rarr;</a>' : '');
+            renderCurrentTab();
+          })
+          .catch(function (err) {
+            ui.dictResult = '<span class="muted">' + esc(err.message || "Lookup failed (offline?)") + '</span>';
+            renderCurrentTab();
+          });
+      }
+    };
+
+    // =========================================================================
+    // TAB 2: STUDY HUB (Physics, Maths, ICT, Personalized EAP, Cards, Quiz)
+    // =========================================================================
+    function renderStudy() {
+      var el = document.getElementById("tab-study");
+      var subs = [
+        { id: "eap", label: "EAP B1+ (HWU Feedback)" },
+        { id: "physics", label: "Physics" },
+        { id: "maths", label: "Maths" },
+        { id: "ict", label: "ICT &amp; LeetCode" },
+        { id: "cards", label: "SM-2 Flashcards (" + dueFlashcards().length + " due)" },
+        { id: "quiz", label: "Self-Check Quiz" },
+        { id: "tools", label: "Harvard Builder &amp; Lookup" }
+      ];
+
+      var nav = '<div class="subtabs">' + subs.map(function (s) {
+        return '<button class="subtab-btn ' + (ui.studySub === s.id ? 'active' : '') + '" type="button" onclick="setStudySub(\'' + s.id + '\')">' + s.label + '</button>';
+      }).join("") + '</div>';
+
+      var body = "";
+      if (ui.studySub === "eap") body = renderEAPSection();
+      else if (ui.studySub === "physics" || ui.studySub === "maths") body = renderSubjectGuide(ui.studySub);
+      else if (ui.studySub === "ict") body = renderICTSection();
+      else if (ui.studySub === "cards") body = renderFlashcards();
+      else if (ui.studySub === "quiz") body = renderQuiz();
+      else if (ui.studySub === "tools") body = renderStudyTools();
+
+      el.innerHTML = nav + body;
+    }
+
+    window.setStudySub = function (sub) {
+      ui.studySub = sub;
+      renderStudy();
+    };
+
+    window.toggleBlurRecall = function () {
+      ui.blurRecall = !ui.blurRecall;
+      renderStudy();
+    };
+
+    function renderSubjectGuide(key) {
+      var data = APP_DATA.studySubjects[key];
+      var html = '<div class="card">' +
+        '<div class="flex-between">' +
+          '<div>' +
+            '<h2 class="card-title" style="margin:0;">' + esc(data.title) + '</h2>' +
+            '<div class="muted" style="font-size:12.5px;">' + esc(data.subtitle) + '</div>' +
+          '</div>' +
+          '<button class="btn btn-sm ' + (ui.blurRecall ? 'btn-primary' : '') + '" type="button" onclick="toggleBlurRecall()">' +
+            (ui.blurRecall ? 'Active Recall Blur: ON' : 'Active Recall Blur: OFF') +
+          '</button>' +
+        '</div>' +
+        '<div class="callout blue mt-12">' + esc(data.note) + '</div>' +
+      '</div>';
+
+      html += '<div class="grid-2 ' + (ui.blurRecall ? 'blur-recall' : '') + '">';
+      for (var i = 0; i < data.sections.length; i++) {
+        var sec = data.sections[i];
+        html += '<div class="card" style="margin-bottom:0;"><div class="card-title">' + esc(sec.heading) + '</div>';
+        for (var j = 0; j < sec.items.length; j++) {
+          var it = sec.items[j];
+          html += '<div class="formula-card" onclick="this.classList.toggle(\'revealed\')">' +
+            '<div class="fc-term">' + esc(it.term) + '</div>' +
+            '<div class="fc-detail">' + esc(it.detail) + '</div>' +
+          '</div>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderICTSection() {
+      var data = APP_DATA.studySubjects.ict;
+      var solvedCount = countLeetCodeSolved();
+      var html = '<div class="card">' +
+        '<div class="flex-between">' +
+          '<div>' +
+            '<h2 class="card-title" style="margin:0;">' + esc(data.title) + '</h2>' +
+            '<div class="muted" style="font-size:12.5px;">' + esc(data.note) + '</div>' +
+          '</div>' +
+          '<button class="btn btn-sm ' + (ui.blurRecall ? 'btn-primary' : '') + '" type="button" onclick="toggleBlurRecall()">' +
+            (ui.blurRecall ? 'Active Recall Blur: ON' : 'Active Recall Blur: OFF') +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+      html += '<div class="grid-2 ' + (ui.blurRecall ? 'blur-recall' : '') + '">';
+      for (var i = 0; i < data.sections.length; i++) {
+        var sec = data.sections[i];
+        html += '<div class="card" style="margin-bottom:0;"><div class="card-title">' + esc(sec.heading) + '</div>';
+        for (var j = 0; j < sec.items.length; j++) {
+          var it = sec.items[j];
+          html += '<div class="formula-card" onclick="this.classList.toggle(\'revealed\')">' +
+            '<div class="fc-term flex-between"><span>' + esc(it.term) + '</span>' +
+            (it.cmd ? '<button class="btn btn-sm" type="button" data-cmd="' + esc(it.cmd) + '" onclick="event.stopPropagation(); copyText(this.getAttribute(\'data-cmd\'))">Copy</button>' : '') +
+            '</div>' +
+            '<div class="fc-detail prose">' + esc(it.detail) + '</div>' +
+          '</div>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+
+      // LeetCode 20-starter list
+      var lcRows = "";
+      for (var k = 0; k < APP_DATA.leetcode.length; k++) {
+        var p = APP_DATA.leetcode[k];
+        var done = Boolean(state.leetcodeSolved[p.id]);
+        lcRows += '<tr>' +
+          '<td><input type="checkbox" ' + (done ? 'checked ' : '') + 'onchange="toggleLC(\'' + p.id + '\', this.checked)" style="width:15px;height:15px;accent-color:var(--accent);"></td>' +
+          '<td class="mono">' + p.num + '</td>' +
+          '<td><a href="' + esc(p.url) + '" target="_blank" rel="noopener"><strong>' + esc(p.title) + '</strong></a></td>' +
+          '<td><span class="chip ' + (p.diff === 'Easy' ? 'green' : 'amber') + '">' + esc(p.diff) + '</span></td>' +
+          '<td class="muted">' + esc(p.topic) + '</td>' +
+        '</tr>';
+      }
+
+      html += '<div class="card mt-12">' +
+        '<div class="card-title">' +
+          '<span>Starter LeetCode Tracker (Year 1 Goal: ' + solvedCount + ' / 60)</span>' +
+          '<div class="flex-row">' +
+            '<span class="muted" style="font-size:12px;">Extra solved outside list:</span>' +
+            '<input type="number" min="0" max="500" style="width:74px;padding:4px 7px;" value="' + (Number(state.leetcodeExtraCount) || 0) + '" onchange="setLCExtra(this.value)">' +
+          '</div>' +
+        '</div>' +
+        '<div class="prog-track mb-12"><div class="prog-fill green" style="width:' + Math.min(100, Math.round((solvedCount / 60) * 100)) + '%"></div></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>Done</th><th>#</th><th>Problem</th><th>Difficulty</th><th>Topic</th></tr></thead><tbody>' + lcRows + '</tbody></table></div>' +
+      '</div>';
+      return html;
+    }
+
+    window.toggleLC = function (id, checked) {
+      if (checked) state.leetcodeSolved[id] = true;
+      else delete state.leetcodeSolved[id];
+      scheduleSave(true);
+    };
+
+    window.setLCExtra = function (val) {
+      state.leetcodeExtraCount = Math.max(0, Math.floor(Number(val) || 0));
+      scheduleSave(true);
+    };
+
+    function renderEAPSection() {
+      var eap = APP_DATA.studySubjects.eap;
+      var ecDone = 0;
+      for (var c = 0; c < eap.essayChecklist.length; c++) {
+        if (state.essayChecklist["ec_" + c]) ecDone++;
+      }
+
+      var html = '<div class="card">' +
+        '<div class="flex-between">' +
+          '<div>' +
+            '<h2 class="card-title" style="margin:0;">' + esc(eap.title) + '</h2>' +
+            '<div class="muted" style="font-size:12.5px;">' + esc(eap.subtitle) + '</div>' +
+          '</div>' +
+          '<a class="btn btn-sm btn-primary" href="' + esc(eap.officialLink) + '" target="_blank" rel="noopener">Open Oxford EAP B1+ Audio/Video &rarr;</a>' +
+        '</div>' +
+        '<div class="grid-3 mt-12">' +
+          eap.tutorSummary.map(function (t) {
+            return '<div class="formula-card" style="margin-bottom:0;">' +
+              '<div class="fc-term">' + esc(t.area) + '</div>' +
+              '<div class="mb-8"><span class="chip blue">' + esc(t.score) + '</span></div>' +
+              '<div class="fc-detail prose">' + esc(t.focus) + '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>' +
+      '</div>';
+
+      // Personalized Error Fixes
+      var errRows = eap.errorFixes.map(function (e) {
+        return '<tr>' +
+          '<td><span class="chip">' + esc(e.src) + '</span></td>' +
+          '<td><span class="diff-bad">' + esc(e.bad) + '</span></td>' +
+          '<td><span class="diff-good">' + esc(e.good) + '</span></td>' +
+          '<td class="muted">' + esc(e.rule) + '</td>' +
+        '</tr>';
+      }).join("");
+
+      html += '<div class="card">' +
+        '<div class="card-title"><span>Your Personalized Error-Fix Bank (From Assignments 1 &amp; 3)</span><button class="btn btn-sm" type="button" onclick="setStudySub(\'cards\')">Drill as Flashcards &rarr;</button></div>' +
+        '<div class="table-wrap"><table><thead><tr><th>Src</th><th>Before (Actual Draft)</th><th>After (Academic Fix)</th><th>Rule</th></tr></thead><tbody>' + errRows + '</tbody></table></div>' +
+      '</div>';
+
+      // Interactive Essay Checklist + Canvas Rubric
+      var chkItems = eap.essayChecklist.map(function (txt, idx) {
+        var cid = "ec_" + idx;
+        var checked = Boolean(state.essayChecklist[cid]);
+        return '<label class="check-item ' + (checked ? 'checked' : '') + '">' +
+          '<input type="checkbox" ' + (checked ? 'checked ' : '') + 'onchange="toggleEssayCheck(\'' + cid + '\', this.checked)">' +
+          '<span class="ci-text">' + esc(txt) + '</span>' +
+        '</label>';
+      }).join("");
+
+      var rubRows = eap.rubricA3.map(function (r) {
+        return '<tr><td><strong>' + esc(r.criterion) + '</strong><div class="muted" style="font-size:11.5px;">' + esc(r.pts) + '</div></td><td>' + esc(r.req) + '</td></tr>';
+      }).join("");
+
+      html += '<div class="grid-2">' +
+        '<div class="card" style="margin-bottom:0;">' +
+          '<div class="card-title"><span>HWU Essay Pre-Submit Checklist</span><span class="chip ' + (ecDone === eap.essayChecklist.length ? 'green' : 'blue') + '">' + ecDone + '/' + eap.essayChecklist.length + '</span></div>' +
+          '<div class="card-sub">Sourced from your Also my writings.txt requirements sheet.</div>' +
+          chkItems +
+          '<div class="mt-8"><button class="btn btn-sm" type="button" onclick="resetEssayChecklist()">Clear Checklist</button></div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="card">' +
+            '<div class="card-title">Canvas Grade-A Rubric (Assignment 3 Screenshot)</div>' +
+            '<div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Band A Requirement</th></tr></thead><tbody>' + rubRows + '</tbody></table></div>' +
+            '<div class="muted mt-8" style="font-size:11.5px;">Note: First criterion header was scrolled above view in Screenshot (149); criteria shown match visible rows.</div>' +
+          '</div>' +
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title">Example Essay Structures &amp; Phrase Bank</div>' +
+            eap.sampleBlueprints.map(function (b) {
+              return '<div class="formula-card"><div class="fc-term">' + esc(b.name) + '</div><div class="fc-detail prose">' + esc(b.pattern) + '</div></div>';
+            }).join("") +
+            '<div class="callout amber mt-8" style="margin-bottom:0;"><strong>Careful with sample PDFs:</strong> Even the CE and EE sample essays had minor Harvard reference slips (missing parentheses around year or incomplete author lists). Always verify every entry!</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+      html += '<div class="card mt-12">' +
+        '<div class="card-title">Academic Phrase Bank &amp; Poster Q&amp;A Starters</div>' +
+        '<div class="grid-2">' +
+        eap.phraseBank.map(function (ph) {
+          return '<div class="formula-card" style="margin-bottom:0;"><div class="fc-term">' + esc(ph.fn) + '</div><div class="fc-detail prose">' + esc(ph.ex) + '</div></div>';
+        }).join("") +
+        '</div>' +
+        '<div class="muted mt-12" style="font-size:12px;">' + esc(eap.bonusNotes) + '</div>' +
+      '</div>';
+
+      return html;
+    }
+
+    window.toggleEssayCheck = function (id, checked) {
+      if (checked) state.essayChecklist[id] = true;
+      else delete state.essayChecklist[id];
+      scheduleSave(true);
+    };
+
+    window.resetEssayChecklist = function () {
+      state.essayChecklist = {};
+      scheduleSave(true);
+      showToast("Essay checklist cleared");
+    };
+
+    // SM-2 Flashcards
+    function filteredDeckCards() {
+      if (ui.fcDeck === "ALL") return APP_DATA.flashcards;
+      return APP_DATA.flashcards.filter(function (c) { return c.deck === ui.fcDeck; });
+    }
+
+    function dueFlashcards() {
+      var now = todayISO();
+      return filteredDeckCards().filter(function (c) {
+        var r = state.flashcardsSM2[c.id];
+        return !r || !r.due || r.due <= now;
+      });
+    }
+
+    function renderFlashcards() {
+      var decks = ["ALL", "EAP-Fixes", "AWL-B1+", "Physics", "Maths", "ICT"];
+      var due = dueFlashcards();
+      var allFiltered = filteredDeckCards();
+      var pool = due.length ? due : allFiltered;
+      if (ui.fcIndex >= pool.length) ui.fcIndex = 0;
+      var card = pool[ui.fcIndex];
+
+      var html = '<div class="card">' +
+        '<div class="flex-between">' +
+          '<div>' +
+            '<h2 class="card-title" style="margin:0;">SM-2 Spaced Repetition Flashcards</h2>' +
+            '<div class="muted" style="font-size:12.5px;">' + due.length + ' due today out of ' + allFiltered.length + ' in deck. Export CSV directly to AnkiDroid!</div>' +
+          '</div>' +
+          '<button class="btn btn-sm" type="button" onclick="exportAnkiCSV()">Export AnkiDroid .CSV</button>' +
+        '</div>' +
+        '<div class="subtabs mt-12" style="margin-bottom:8px;">' +
+          decks.map(function (d) {
+            return '<button class="subtab-btn ' + (ui.fcDeck === d ? 'active' : '') + '" type="button" onclick="setFcDeck(\'' + d + '\')">' + esc(d) + '</button>';
+          }).join("") +
+        '</div>';
+
+      if (!due.length) {
+        html += '<div class="callout green">All cards in this deck are caught up for today! Browsing review mode below.</div>';
+      }
+
+      if (card) {
+        html += '<div class="flashcard-stage">' +
+          '<span class="chip blue">' + esc(card.deck) + ' &middot; ' + (ui.fcIndex + 1) + ' / ' + pool.length + '</span>' +
+          '<div class="fc-q">' + esc(card.q) + '</div>' +
+          (ui.fcShowAnswer
+            ? '<div class="fc-a">' + esc(card.a) + '</div>'
+            : '<button class="btn btn-primary mt-8" type="button" onclick="revealFlashcard()">Show Answer</button>') +
+        '</div>' +
+        (ui.fcShowAnswer
+          ? '<div class="flex-row" style="justify-content:center;">' +
+              '<button class="btn btn-danger" type="button" onclick="rateFlashcard(\'' + card.id + '\', 1)">Again (Today)</button>' +
+              '<button class="btn" type="button" onclick="rateFlashcard(\'' + card.id + '\', 2)">Hard (2d)</button>' +
+              '<button class="btn btn-primary" type="button" onclick="rateFlashcard(\'' + card.id + '\', 3)">Good (SM-2)</button>' +
+              '<button class="btn" type="button" style="border-color:var(--green-border);color:var(--green);" onclick="rateFlashcard(\'' + card.id + '\', 4)">Easy (+Bonus)</button>' +
+            '</div>'
+          : '<div class="flex-row" style="justify-content:center;"><button class="btn btn-sm" type="button" onclick="nextFlashcard()">Skip Card &rarr;</button></div>');
+      }
+      html += '</div>';
+      return html;
+    }
+
+    window.setFcDeck = function (deck) {
+      ui.fcDeck = deck;
+      ui.fcIndex = 0;
+      ui.fcShowAnswer = false;
+      renderStudy();
+    };
+    window.revealFlashcard = function () {
+      ui.fcShowAnswer = true;
+      renderStudy();
+    };
+    window.nextFlashcard = function () {
+      ui.fcIndex++;
+      ui.fcShowAnswer = false;
+      renderStudy();
+    };
+    window.rateFlashcard = function (id, quality) {
+      var prev = state.flashcardsSM2[id] || { reps: 0, interval: 0, ease: 2.5 };
+      var reps = prev.reps;
+      var interval = prev.interval;
+      var ease = prev.ease;
+      if (quality === 1) {
+        reps = 0;
+        interval = 0;
+        ease = Math.max(1.3, ease - 0.2);
+      } else if (quality === 2) {
+        reps = Math.max(1, reps);
+        interval = Math.max(2, Math.round(interval * 1.2) || 2);
+        ease = Math.max(1.3, ease - 0.15);
+      } else if (quality === 3) {
+        reps++;
+        if (reps === 1) interval = 1;
+        else if (reps === 2) interval = 6;
+        else interval = Math.round(interval * ease);
+      } else {
+        reps++;
+        interval = Math.max(4, Math.round((interval || 3) * ease * 1.3));
+        ease = ease + 0.15;
+      }
+      state.flashcardsSM2[id] = {
+        reps: reps,
+        interval: interval,
+        ease: Math.round(ease * 100) / 100,
+        due: addDaysISO(todayISO(), interval)
+      };
+      ui.fcShowAnswer = false;
+      ui.fcIndex = quality === 1 ? ui.fcIndex + 1 : 0;
+      scheduleSave(true);
+    };
+
+    window.exportAnkiCSV = function () {
+      var cards = filteredDeckCards();
+      var lines = [];
+      for (var i = 0; i < cards.length; i++) {
+        var q = '"' + cards[i].q.replace(/"/g, '""') + '"';
+        var a = '"' + cards[i].a.replace(/"/g, '""') + '"';
+        var t = '"' + cards[i].deck.replace(/"/g, '""') + '"';
+        lines.push(q + "," + a + "," + t);
+      }
+      downloadFile("hwu-y1-anki-" + ui.fcDeck.toLowerCase() + ".csv", lines.join("\n"), "text/csv");
+      showToast("AnkiDroid CSV downloaded");
+    };
+
+    // Self-check Quiz
+    function renderQuiz() {
+      var answered = 0;
+      var correct = 0;
+      for (var i = 0; i < APP_DATA.quiz.length; i++) {
+        var qq = APP_DATA.quiz[i];
+        if (state.quizAnswers[qq.id] !== undefined) {
+          answered++;
+          if (state.quizAnswers[qq.id] === qq.ans) correct++;
+        }
+      }
+
+      var html = '<div class="card">' +
+        '<div class="flex-between">' +
+          '<div><h2 class="card-title" style="margin:0;">Self-Check Diagnostic Quiz</h2>' +
+          '<div class="muted" style="font-size:12.5px;">Score: <strong>' + correct + ' / ' + APP_DATA.quiz.length + '</strong> (' + answered + ' answered)</div></div>' +
+          '<button class="btn btn-sm" type="button" onclick="resetQuiz()">Reset Quiz</button>' +
+        '</div>' +
+      '</div>';
+
+      for (var j = 0; j < APP_DATA.quiz.length; j++) {
+        var q = APP_DATA.quiz[j];
+        var chosen = state.quizAnswers[q.id];
+        var optsHTML = "";
+        for (var o = 0; o < q.opts.length; o++) {
+          var cls = "btn btn-sm";
+          if (chosen !== undefined) {
+            if (o === q.ans) cls += " btn-primary";
+            else if (o === chosen && o !== q.ans) cls += " btn-danger";
+          }
+          optsHTML += '<button class="' + cls + '" type="button" style="text-align:left; justify-content:flex-start;" onclick="answerQuiz(\'' + q.id + '\', ' + o + ')">' + esc(q.opts[o]) + '</button>';
+        }
+        html += '<div class="card">' +
+          '<div class="flex-between mb-8"><span class="chip blue">' + esc(q.subj) + ' &middot; Q' + (j + 1) + '</span>' +
+          (chosen !== undefined ? '<span class="chip ' + (chosen === q.ans ? 'green' : 'amber') + '">' + (chosen === q.ans ? 'Correct' : 'Review') + '</span>' : '') +
+          '</div>' +
+          '<div style="font-weight:700; margin-bottom:10px;">' + esc(q.q) + '</div>' +
+          '<div class="grid-2">' + optsHTML + '</div>' +
+          (chosen !== undefined ? '<div class="callout blue mt-8" style="margin-bottom:0;">' + esc(q.exp) + '</div>' : '') +
+        '</div>';
+      }
+      return html;
+    }
+
+    window.answerQuiz = function (qid, optIdx) {
+      state.quizAnswers[qid] = optIdx;
+      scheduleSave(true);
+    };
+    window.resetQuiz = function () {
+      state.quizAnswers = {};
+      scheduleSave(true);
+      showToast("Quiz reset");
+    };
+
+    // Harvard Citation Builder + Lookup + Platform Links
+    function renderStudyTools() {
+      return '<div class="grid-2">' +
+        '<div class="card" style="margin-bottom:0;">' +
+          '<div class="card-title">Cite Them Right (Harvard) Builder</div>' +
+          '<div class="card-sub">Prevents the 2-author vs 3+-author mistake flagged in Assignment 3!</div>' +
+          '<div class="mb-8"><label class="muted" style="font-size:12px;">Authors (comma-separated, e.g., Jin, H.; Wang, S.)</label>' +
+          '<input type="text" id="hvAuthors" placeholder="Jin, H.; Wang, S." oninput="buildHarvard()"></div>' +
+          '<div class="grid-2 mb-8">' +
+            '<div><label class="muted" style="font-size:12px;">Year</label><input type="text" id="hvYear" placeholder="2026" oninput="buildHarvard()"></div>' +
+            '<div><label class="muted" style="font-size:12px;">Author Count</label>' +
+              '<select id="hvCount" onchange="buildHarvard()"><option value="1">1 Author</option><option value="2" selected>2 Authors (A and B)</option><option value="3">3+ Authors (et al.)</option></select>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mb-8"><label class="muted" style="font-size:12px;">Article Title</label><input type="text" id="hvTitle" placeholder="Why not replace people with machines?" oninput="buildHarvard()"></div>' +
+          '<div class="grid-2 mb-8">' +
+            '<div><label class="muted" style="font-size:12px;">Journal Name</label><input type="text" id="hvJournal" placeholder="Journal of Philosophy of Education" oninput="buildHarvard()"></div>' +
+            '<div><label class="muted" style="font-size:12px;">Vol(Issue), pp. X-Y</label><input type="text" id="hvPages" placeholder="60(5), pp. 834-851" oninput="buildHarvard()"></div>' +
+          '</div>' +
+          '<div class="mb-8"><label class="muted" style="font-size:12px;">DOI (optional)</label><input type="text" id="hvDoi" placeholder="10.1093/jopedu/qhaf087" oninput="buildHarvard()"></div>' +
+          '<div class="formula-card">' +
+            '<div class="fc-term flex-between"><span>In-Text Citation</span><button class="btn btn-sm" type="button" onclick="copyElText(\'hvOutInText\')">Copy</button></div>' +
+            '<div class="fc-detail" id="hvOutInText">(Jin and Wang, 2026)</div>' +
+          '</div>' +
+          '<div class="formula-card" style="margin-bottom:0;">' +
+            '<div class="fc-term flex-between"><span>Reference List Entry</span><button class="btn btn-sm" type="button" onclick="copyElText(\'hvOutRef\')">Copy</button></div>' +
+            '<div class="fc-detail prose" id="hvOutRef">Fill fields above to generate formatted Harvard entry.</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div>' +
+          '<div class="card">' +
+            '<div class="card-title">Live Dictionary &amp; Wikipedia Research</div>' +
+            '<input type="text" id="studyLookupInput" placeholder="Type an English term or concept (e.g., entropy, empirical)..." onkeydown="if(event.key===\'Enter\') runLookup(\'dict\', this.id)">' +
+            '<div class="flex-row mt-8">' +
+              '<button class="btn btn-sm btn-primary" type="button" onclick="runLookup(\'dict\', \'studyLookupInput\')">Dictionary Definition</button>' +
+              '<button class="btn btn-sm" type="button" onclick="runLookup(\'wiki\', \'studyLookupInput\')">Wikipedia Summary</button>' +
+            '</div>' +
+            (ui.dictResult ? '<div class="lookup-res">' + ui.dictResult + '</div>' : '<div class="muted mt-8" style="font-size:12px;">Requires internet connection.</div>') +
+          '</div>' +
+
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title">Verified Study Platform Links</div>' +
+            APP_DATA.platformLinks.map(function (lnk) {
+              return '<div class="formula-card" style="margin-bottom:8px;">' +
+                '<div class="fc-term"><a href="' + esc(lnk.url) + '" target="_blank" rel="noopener">' + esc(lnk.name) + ' &rarr;</a></div>' +
+                '<div class="fc-detail prose">' + esc(lnk.desc) + '</div>' +
+              '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    window.buildHarvard = function () {
+      var auth = (document.getElementById("hvAuthors").value || "").trim() || "Author";
+      var yr = (document.getElementById("hvYear").value || "").trim() || "Year";
+      var cnt = document.getElementById("hvCount").value;
+      var title = (document.getElementById("hvTitle").value || "").trim() || "Article title";
+      var jr = (document.getElementById("hvJournal").value || "").trim() || "Journal Name";
+      var pg = (document.getElementById("hvPages").value || "").trim();
+      var doi = (document.getElementById("hvDoi").value || "").trim();
+
+      var parts = auth.split(";").map(function (s) { return s.trim(); }).filter(Boolean);
+      var surname = function (p) { return p.split(",")[0].trim(); };
+      var inText = "(" + surname(parts[0] || auth) + ", " + yr + ")";
+      if (cnt === "2" && parts.length >= 2) {
+        inText = "(" + surname(parts[0]) + " and " + surname(parts[1]) + ", " + yr + ")";
+      } else if (cnt === "3") {
+        inText = "(" + surname(parts[0] || auth) + " et al., " + yr + ")";
+      }
+
+      var ref = auth + " (" + yr + ") '" + title + "', " + jr + (pg ? ", " + pg : "") + "." + (doi ? " doi:" + doi + "." : "");
+      document.getElementById("hvOutInText").textContent = inText;
+      document.getElementById("hvOutRef").textContent = ref;
+    };
+
+    // =========================================================================
+    // TAB 3: TRAINING & HEALTH
+    // =========================================================================
+    function sparklineSVG(arr) {
+      if (!arr || arr.length < 2) return '<span class="muted" style="font-size:11px;">Add 2+ logs for trend</span>';
+      var vals = arr.map(function (x) { return Number(x.val); });
+      var min = Math.min.apply(null, vals);
+      var max = Math.max.apply(null, vals);
+      var span = (max - min) || 1;
+      var w = 130, h = 28, pad = 3;
+      var pts = vals.map(function (v, i) {
+        var x = pad + (i / (vals.length - 1)) * (w - pad * 2);
+        var y = (h - pad) - ((v - min) / span) * (h - pad * 2);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+      return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="' + pts + '"/></svg>';
+    }
+
+    function renderTraining() {
+      var el = document.getElementById("tab-training");
+      var wos = APP_DATA.training.rotation;
+      var activeWo = wos.filter(function (w) { return w.id === ui.selectedWorkout; })[0] || wos[0];
+      var useAlt = state.fingerHealing && !activeWo.safeDuringHealing;
+      var list = useAlt ? activeWo.healingAlt : activeWo.exercises;
+      var tKey = todayISO() + "_" + activeWo.id;
+      var loggedToday = Boolean(state.workoutLog[tKey]);
+
+      var woButtons = wos.map(function (w) {
+        return '<button class="subtab-btn ' + (w.id === activeWo.id ? 'active' : '') + '" type="button" onclick="selectWorkout(\'' + w.id + '\')">' + esc(w.name.split(" - ")[0]) + (state.fingerHealing && !w.safeDuringHealing ? ' (Protected)' : '') + '</button>';
+      }).join("");
+
+      var benchRows = APP_DATA.training.benchmarkKeys.map(function (b) {
+        var arr = state.benchmarks[b.id] || [];
+        var best = arr.length ? Math.max.apply(null, arr.map(function (x) { return Number(x.val); })) : "--";
+        if (b.id === "flex" && arr.length) best = Math.min.apply(null, arr.map(function (x) { return Number(x.val); }));
+        var latest = arr.length ? arr[arr.length - 1].val : "--";
+        return '<tr>' +
+          '<td><strong>' + esc(b.label) + '</strong></td>' +
+          '<td class="mono">' + esc(latest) + '</td>' +
+          '<td class="mono">' + esc(best) + '</td>' +
+          '<td>' + sparklineSVG(arr) + '</td>' +
+          '<td><div class="flex-row">' +
+            '<input type="number" step="any" id="bm_' + b.id + '" placeholder="Val" style="width:72px;padding:4px 6px;">' +
+            '<button class="btn btn-sm" type="button" onclick="logBenchmark(\'' + b.id + '\')">Log</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join("");
+
+      var danceRows = state.danceLog.length
+        ? state.danceLog.map(function (d, i) {
+            return '<tr><td class="mono">' + esc(d.date) + '</td><td>' + esc(d.style) + '</td><td class="mono">' + esc(d.mins) + 'm</td><td><button class="btn btn-sm btn-danger" type="button" onclick="delDance(' + i + ')">Del</button></td></tr>';
+          }).join("")
+        : '<tr><td colspan="4" class="muted">No dance sessions logged yet.</td></tr>';
+
+      el.innerHTML =
+        '<div class="grid-main">' +
+          '<div>' +
+            '<div class="card">' +
+              '<div class="flex-between">' +
+                '<div><h2 class="card-title" style="margin:0;">Bodyweight &amp; Treadmill Rotation</h2><div class="muted" style="font-size:12.5px;">Every other day + 15 min daily stretching.</div></div>' +
+                '<button class="btn btn-sm ' + (state.fingerHealing ? '' : 'btn-primary') + '" type="button" onclick="toggleFingerHealing()">' +
+                  'Finger Healing: ' + (state.fingerHealing ? 'ON' : 'OFF') +
+                '</button>' +
+              '</div>' +
+              '<div class="subtabs mt-12">' + woButtons + '</div>' +
+              (useAlt ? '<div class="callout amber">' + esc(activeWo.healingNote) + '</div>' : '') +
+              '<h3 style="margin:6px 0 8px; font-size:14.5px;">' + esc(activeWo.name) + (useAlt ? ' (Zero-Grip Safe Variant)' : '') + '</h3>' +
+              list.map(function (ex) {
+                return '<div class="formula-card" style="padding:8px 11px;">' + esc(ex) + '</div>';
+              }).join("") +
+              '<div class="flex-between mt-12">' +
+                '<button class="btn ' + (loggedToday ? '' : 'btn-primary') + '" type="button" onclick="logWorkoutToday(\'' + activeWo.id + '\')">' +
+                  (loggedToday ? 'Completed Today (Undo)' : 'Mark Session Complete Today') +
+                '</button>' +
+                '<div class="flex-row">' +
+                  '<span class="chip mono" id="restDisplay">Rest: ' + ui.restSeconds + 's</span>' +
+                  '<button class="btn btn-sm" type="button" onclick="startRest(60)">60s</button>' +
+                  '<button class="btn btn-sm" type="button" onclick="startRest(90)">90s</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card">' +
+              '<div class="card-title">Strength, Cardio &amp; Flexibility Benchmarks</div>' +
+              '<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Latest</th><th>Best</th><th>Trend</th><th>Add</th></tr></thead><tbody>' + benchRows + '</tbody></table></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div>' +
+            '<div class="card">' +
+              '<div class="card-title">Dance Repertoire Log</div>' +
+              '<div class="card-sub">Chosen Year 1 movement skill (zero hand-grip strain).</div>' +
+              '<input type="text" id="danceStyle" placeholder="Style / combo (e.g., Hip-hop groove)" class="mb-8">' +
+              '<div class="flex-row mb-8">' +
+                '<input type="number" id="danceMins" placeholder="Min" value="30" style="width:85px;">' +
+                '<button class="btn btn-sm btn-primary" type="button" onclick="addDance()">Log Session</button>' +
+              '</div>' +
+              '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Style</th><th>Time</th><th></th></tr></thead><tbody>' + danceRows + '</tbody></table></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    window.selectWorkout = function (id) {
+      ui.selectedWorkout = id;
+      renderTraining();
+    };
+    window.logWorkoutToday = function (id) {
+      var k = todayISO() + "_" + id;
+      if (state.workoutLog[k]) delete state.workoutLog[k];
+      else state.workoutLog[k] = true;
+      scheduleSave(true);
+    };
+    window.startRest = function (secs) {
+      clearInterval(ui.restTimer);
+      ui.restSeconds = secs;
+      var el = document.getElementById("restDisplay");
+      if (el) el.textContent = "Rest: " + ui.restSeconds + "s";
+      ui.restTimer = setInterval(function () {
+        ui.restSeconds--;
+        var el2 = document.getElementById("restDisplay");
+        if (ui.restSeconds <= 0) {
+          clearInterval(ui.restTimer);
+          if (el2) el2.textContent = "Go!";
+          showToast("Rest timer finished!");
+        } else if (el2) {
+          el2.textContent = "Rest: " + ui.restSeconds + "s";
+        }
+      }, 1000);
+    };
+    window.logBenchmark = function (id) {
+      var inp = document.getElementById("bm_" + id);
+      if (!inp || inp.value === "") return;
+      var val = Number(inp.value);
+      if (!isFinite(val)) return;
+      if (!state.benchmarks[id]) state.benchmarks[id] = [];
+      state.benchmarks[id].push({ date: todayISO(), val: val });
+      scheduleSave(true);
+      showToast("Benchmark logged");
+    };
+    window.addDance = function () {
+      var s = document.getElementById("danceStyle").value.trim();
+      var m = Number(document.getElementById("danceMins").value) || 30;
+      if (!s) return;
+      state.danceLog.unshift({ date: todayISO(), style: s, mins: m });
+      scheduleSave(true);
+    };
+    window.delDance = function (idx) {
+      state.danceLog.splice(idx, 1);
+      scheduleSave(true);
+    };
+
+    // =========================================================================
+    // TAB 4: ACADEMIC CALENDAR (NO CLASS SCHEDULE DURING HOLIDAYS)
+    // =========================================================================
+    function renderCalendar() {
+      var el = document.getElementById("tab-calendar");
+      var filters = ["All", "Exams", "Studies", "Holiday", "Personal"];
+      var today = todayISO();
+      var events = APP_DATA.calendarEvents.filter(function (ev) {
+        return ui.calFilter === "All" || ev.type === ui.calFilter;
+      });
+
+      var rows = events.map(function (ev) {
+        var status = ev.end < today ? '<span class="chip">Past</span>' :
+                     (ev.start <= today && ev.end >= today ? '<span class="chip green">Active Now</span>' :
+                     '<span class="chip blue">In ' + daysUntil(ev.start) + 'd</span>');
+        var range = ev.start === ev.end ? ev.start : (ev.start + " &rarr; " + ev.end);
+        return '<tr>' +
+          '<td class="mono" style="white-space:nowrap;">' + range + '</td>' +
+          '<td><strong>' + esc(ev.title) + '</strong></td>' +
+          '<td><span class="chip">' + esc(ev.type) + '</span></td>' +
+          '<td>' + status + '</td>' +
+        '</tr>';
+      }).join("");
+
+      el.innerHTML =
+        '<div class="card">' +
+          '<div class="flex-between">' +
+            '<div>' +
+              '<h2 class="card-title" style="margin:0;">Official 2026&ndash;2027 Heriot-Watt Aktobe Calendar</h2>' +
+              '<div class="muted" style="font-size:12.5px;">Class timetable intentionally removed for Winter Holidays. Semester II Orientation starts Jan 4, 2027; Classes Jan 11, 2027.</div>' +
+            '</div>' +
+            '<button class="btn btn-sm btn-primary" type="button" onclick="exportICS()">Export .ICS Calendar</button>' +
+          '</div>' +
+          '<div class="subtabs mt-12">' +
+            filters.map(function (f) {
+              return '<button class="subtab-btn ' + (ui.calFilter === f ? 'active' : '') + '" type="button" onclick="setCalFilter(\'' + f + '\')">' + f + '</button>';
+            }).join("") +
+          '</div>' +
+          '<div class="table-wrap"><table><thead><tr><th>Dates</th><th>Milestone / Event</th><th>Category</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '</div>';
+    }
+
+    window.setCalFilter = function (f) {
+      ui.calFilter = f;
+      renderCalendar();
+    };
+
+    window.exportICS = function () {
+      var lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//HWU Year 1 Workspace//EN",
+        "CALSCALE:GREGORIAN"
+      ];
+      for (var i = 0; i < APP_DATA.calendarEvents.length; i++) {
+        var ev = APP_DATA.calendarEvents[i];
+        var dtStart = ev.start.replace(/-/g, "");
+        var dtEnd = addDaysISO(ev.end, 1).replace(/-/g, "");
+        lines.push("BEGIN:VEVENT");
+        lines.push("UID:hwu-y1-" + i + "@workspace");
+        lines.push("DTSTART;VALUE=DATE:" + dtStart);
+        lines.push("DTEND;VALUE=DATE:" + dtEnd);
+        lines.push("SUMMARY:" + ev.title);
+        lines.push("END:VEVENT");
+      }
+      lines.push("END:VCALENDAR");
+      downloadFile("hwu-2026-2027-calendar.ics", lines.join("\r\n"), "text/calendar");
+      showToast("Calendar .ICS exported");
+    };
+
+    // =========================================================================
+    // TAB 5: ROADMAP, REFLECTIONS & CROSS-DEVICE SYNC
+    // =========================================================================
+    function renderRoadmap() {
+      var el = document.getElementById("tab-roadmap");
+      var today = todayISO();
+
+      // 90-day consistency heatmap
+      var hmCells = "";
+      for (var d = 89; d >= 0; d--) {
+        var iso = addDaysISO(today, -d);
+        var map = state.dailyLog[iso] || {};
+        var count = Object.keys(map).length;
+        var cls = "";
+        if (count >= 6) cls = "hm-l4";
+        else if (count >= 4) cls = "hm-l3";
+        else if (count >= 2) cls = "hm-l2";
+        else if (count >= 1) cls = "hm-l1";
+        hmCells += '<div class="hm-cell ' + cls + '" title="' + iso + ': ' + count + ' tasks"></div>';
+      }
+
+      // Snapshots list
+      var snaps = [];
+      try { snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "[]"); } catch (e) {}
+      var snapHTML = snaps.length
+        ? snaps.map(function (s, idx) {
+            return '<div class="flex-between" style="padding:5px 0; border-bottom:1px solid var(--border); font-size:12px;">' +
+              '<span class="mono muted">' + esc(s.time.replace("T", " ").slice(0, 19)) + '</span>' +
+              '<button class="btn btn-sm" type="button" onclick="restoreSnapshot(' + idx + ')">Restore</button>' +
+            '</div>';
+          }).join("")
+        : '<div class="muted" style="font-size:12px;">Snapshots appear automatically after changes.</div>';
+
+      var fbSaved = "";
+      try { fbSaved = localStorage.getItem(FB_CONFIG_KEY) || ""; } catch (e) {}
+
+      el.innerHTML =
+        '<div class="card">' +
+          '<div class="card-title">4-Year North Star Roadmap (2026&ndash;2030 &ndash; Riot Games Korea)</div>' +
+          '<div class="table-wrap"><table><thead><tr><th>Year</th><th>Academics &amp; Languages</th><th>Software &amp; Career</th><th>Fitness &amp; Life</th></tr></thead><tbody>' +
+            APP_DATA.roadmap4yr.map(function (r) {
+              return '<tr><td><strong>' + esc(r.year) + '</strong></td><td>' + esc(r.lang) + '</td><td>' + esc(r.swe) + '</td><td>' + esc(r.life) + '</td></tr>';
+            }).join("") +
+          '</tbody></table></div>' +
+        '</div>' +
+
+        '<div class="grid-2">' +
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title">90-Day Consistency Heatmap</div>' +
+            '<div class="heatmap">' + hmCells + '</div>' +
+            '<div class="muted mt-8" style="font-size:11.5px;">Hover any square to view date &amp; completed checklist count.</div>' +
+          '</div>' +
+
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title"><span>CV Achievement Vault</span><button class="btn btn-sm" type="button" onclick="copyCV()">Copy Markdown</button></div>' +
+            APP_DATA.cvEntries.map(function (c) {
+              return '<div class="formula-card" style="padding:7px 10px; margin-bottom:6px;"><div class="fc-detail prose">' + esc(c) + '</div></div>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+
+        '<div class="grid-2 mt-12">' +
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title">Weekly Reflection Log</div>' +
+            '<textarea id="refWins" placeholder="Top wins this week..."></textarea>' +
+            '<input type="text" id="refNext" placeholder="Main objective for next week..." class="mt-8">' +
+            '<button class="btn btn-sm btn-primary mt-8" type="button" onclick="addReflection()">Save Reflection</button>' +
+            '<div class="mt-12">' +
+              (state.reflections.length
+                ? state.reflections.slice(0, 5).map(function (r, idx) {
+                    return '<div class="formula-card"><div class="fc-term flex-between"><span>' + esc(r.date) + '</span><button class="btn btn-sm btn-danger" type="button" onclick="delReflection(' + idx + ')">Del</button></div>' +
+                      '<div class="fc-detail prose"><strong>Wins:</strong> ' + esc(r.wins) + (r.next ? '<br><strong>Next:</strong> ' + esc(r.next) : '') + '</div></div>';
+                  }).join("")
+                : '<div class="muted" style="font-size:12px;">No reflections saved yet.</div>') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card" style="margin-bottom:0;">' +
+            '<div class="card-title">Idea Parking Lot (Zero Distraction Vault)</div>' +
+            '<div class="flex-row mb-8">' +
+              '<input type="text" id="ideaInput" placeholder="Save a future idea here..." onkeydown="if(event.key===\'Enter\') addIdea()">' +
+              '<button class="btn btn-sm btn-primary" type="button" onclick="addIdea()">Park</button>' +
+            '</div>' +
+            state.ideas.map(function (it, idx) {
+              return '<div class="flex-between" style="padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px;">' +
+                '<span>' + esc(it.text) + '</span>' +
+                '<button class="btn btn-sm btn-danger" type="button" onclick="delIdea(' + idx + ')">Del</button>' +
+              '</div>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+
+        // Sync & Backup Center
+        '<div class="card mt-12">' +
+          '<div class="card-title">' +
+            '<span>Autosave, Backups &amp; Cross-Device Cloud Sync</span>' +
+            '<span class="chip ' + (ui.syncStatus === 'Cloud Synced' ? 'green' : 'blue') + '">' + esc(ui.syncStatus) + '</span>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div>' +
+              '<h3 style="margin:0 0 8px; font-size:13.5px;">Instant Transfer &amp; JSON Backups</h3>' +
+              '<div class="flex-row mb-8">' +
+                '<button class="btn btn-sm btn-primary" type="button" onclick="exportJSON()">Download JSON Backup</button>' +
+                '<label class="btn btn-sm" style="cursor:pointer;">Import JSON<input type="file" accept=".json" class="hidden" onchange="importJSON(event)"></label>' +
+                '<button class="btn btn-sm btn-danger" type="button" onclick="resetAllData()">Reset Default</button>' +
+              '</div>' +
+              '<div class="mb-8">' +
+                '<label class="muted" style="font-size:12px;">Base64 Sync Code (Laptop &harr; iPhone quick transfer)</label>' +
+                '<div class="flex-row mt-8">' +
+                  '<button class="btn btn-sm" type="button" onclick="copySyncCode()">Copy Sync Code</button>' +
+                  '<input type="text" id="pasteSyncCode" placeholder="Paste code here..." style="flex:1;">' +
+                  '<button class="btn btn-sm btn-primary" type="button" onclick="applySyncCode()">Load</button>' +
+                '</div>' +
+              '</div>' +
+              '<h3 style="margin:12px 0 6px; font-size:13.5px;">Local Rolling Snapshots (Last 5)</h3>' +
+              snapHTML +
+            '</div>' +
+
+            '<div>' +
+              '<h3 style="margin:0 0 8px; font-size:13.5px;">Optional Real-Time Firebase Cloud Sync</h3>' +
+              '<div class="muted mb-8" style="font-size:12px;">Paste your Firebase web config JSON once to enable live Firestore sync between your Windows laptop &amp; iPhone 17 (requires Email/Password or Anonymous Auth enabled in your Firebase project).</div>' +
+              '<textarea id="fbConfigInput" class="mono" style="font-size:11.5px; min-height:92px;" placeholder=\'{"apiKey":"...","authDomain":"...","projectId":"..."}\'>' + esc(fbSaved) + '</textarea>' +
+              '<div class="flex-row mt-8">' +
+                '<button class="btn btn-sm btn-primary" type="button" onclick="connectFirebase()">Connect / Sync Cloud</button>' +
+                '<button class="btn btn-sm" type="button" onclick="disconnectFirebase()">Disconnect</button>' +
+              '</div>' +
+              (ui.fbUserEmail ? '<div class="muted mt-8" style="font-size:12px;">Signed in as: <strong>' + esc(ui.fbUserEmail) + '</strong></div>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    window.addReflection = function () {
+      var w = document.getElementById("refWins").value.trim();
+      var n = document.getElementById("refNext").value.trim();
+      if (!w) return;
+      state.reflections.unshift({ date: todayISO(), wins: w, next: n });
+      scheduleSave(true);
+      showToast("Reflection saved");
+    };
+    window.delReflection = function (idx) {
+      state.reflections.splice(idx, 1);
+      scheduleSave(true);
+    };
+    window.addIdea = function () {
+      var inp = document.getElementById("ideaInput");
+      var txt = inp.value.trim();
+      if (!txt) return;
+      state.ideas.unshift({ id: "id_" + Date.now(), text: txt, date: todayISO() });
+      scheduleSave(true);
+    };
+    window.delIdea = function (idx) {
+      state.ideas.splice(idx, 1);
+      scheduleSave(true);
+    };
+
+    window.copyCV = function () {
+      var lines = APP_DATA.cvEntries.slice();
+      lines.push("Year 1 LeetCode solved so far: " + countLeetCodeSolved() + " / 60.");
+      copyText(lines.map(function (l) { return "- " + l; }).join("\n"));
+    };
+
+    window.exportJSON = function () {
+      downloadFile("hwu-workspace-backup-" + todayISO() + ".json", JSON.stringify(state, null, 2), "application/json");
+      showToast("JSON backup downloaded");
+    };
+
+    window.importJSON = function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var obj = JSON.parse(String(reader.result));
+          state = Object.assign(makeDefaultState(), obj);
+          applyTheme();
+          scheduleSave(true);
+          showToast("Backup restored!");
+        } catch (e) {
+          showToast("Invalid JSON file");
+        }
+      };
+      reader.readAsText(f);
+    };
+
+    window.restoreSnapshot = function (idx) {
+      try {
+        var snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "[]");
+        if (!snaps[idx]) return;
+        state = Object.assign(makeDefaultState(), JSON.parse(snaps[idx].data));
+        applyTheme();
+        scheduleSave(true);
+        showToast("Snapshot restored!");
+      } catch (e) {
+        showToast("Failed to restore snapshot");
+      }
+    };
+
+    window.copySyncCode = function () {
+      try {
+        var raw = JSON.stringify(state);
+        var b64 = btoa(unescape(encodeURIComponent(raw)));
+        copyText(b64);
+        showToast("Sync code copied!");
+      } catch (e) {
+        showToast("Failed to encode sync code");
+      }
+    };
+
+    window.applySyncCode = function () {
+      var inp = document.getElementById("pasteSyncCode");
+      var code = (inp ? inp.value : "").trim();
+      if (!code) return;
+      try {
+        var raw = decodeURIComponent(escape(atob(code)));
+        var obj = JSON.parse(raw);
+        state = Object.assign(makeDefaultState(), obj);
+        applyTheme();
+        scheduleSave(true);
+        showToast("Sync code loaded!");
+      } catch (e) {
+        showToast("Invalid Sync Code");
+      }
+    };
+
+    window.resetAllData = function () {
+      if (!confirm("Reset workspace back to default (Love Story 90%, Sem I Exams 100%)?")) return;
+      state = makeDefaultState();
+      applyTheme();
+      scheduleSave(true);
+      showToast("Reset to default");
+    };
+
+    // Optional Firebase Dynamic Cloud Sync (no CDN errors when offline/unconfigured)
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var existing = document.querySelector('script[src="' + src + '"]');
+        if (existing) { resolve(); return; }
+        var s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    function pushToCloud() {
+      if (!fbDb || !fbAuth || !fbAuth.currentUser) return;
+      var uid = fbAuth.currentUser.uid;
+      fbDb.collection("hwu_workspace").doc(uid).set(state).then(function () {
+        ui.syncStatus = "Cloud Synced";
+      }).catch(function () {
+        ui.syncStatus = "Sync Error";
+      });
+    }
+
+    window.connectFirebase = function () {
+      var el = document.getElementById("fbConfigInput");
+      var raw = el ? el.value.trim() : "";
+      if (!raw) { showToast("Paste Firebase config JSON first"); return; }
+      var cfg;
+      try { cfg = JSON.parse(raw); } catch (e) { showToast("Invalid JSON config"); return; }
+      localStorage.setItem(FB_CONFIG_KEY, raw);
+      ui.syncStatus = "Connecting...";
+      renderRoadmap();
+
+      Promise.all([
+        loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"),
+        loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"),
+        loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js")
+      ]).then(function () {
+        if (!window.firebase.apps.length) fbApp = window.firebase.initializeApp(cfg);
+        else fbApp = window.firebase.apps[0];
+        fbAuth = window.firebase.auth();
+        fbDb = window.firebase.firestore();
+        return fbAuth.currentUser ? { user: fbAuth.currentUser } : fbAuth.signInAnonymously();
+      }).then(function (cred) {
+        var user = cred.user || fbAuth.currentUser;
+        ui.fbUserEmail = user.email || ("anon-" + user.uid.slice(0, 6));
+        if (fbUnsub) fbUnsub();
+        fbUnsub = fbDb.collection("hwu_workspace").doc(user.uid).onSnapshot(function (snap) {
+          if (snap.exists) {
+            var remote = snap.data();
+            if (remote && remote.updatedAt && remote.updatedAt > state.updatedAt) {
+              suppressRemotePush = true;
+              state = Object.assign(makeDefaultState(), remote);
+              applyTheme();
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              suppressRemotePush = false;
+              renderCurrentTab();
+            }
+          } else {
+            pushToCloud();
+          }
+          ui.syncStatus = "Cloud Synced";
+          if (ui.activeTab === "roadmap") renderRoadmap();
+        }, function () {
+          ui.syncStatus = "Sync Error";
+          if (ui.activeTab === "roadmap") renderRoadmap();
+        });
+        showToast("Cloud sync connected!");
+      }).catch(function () {
+        ui.syncStatus = "Offline / Config Error";
+        showToast("Cloud connect failed (check config & Auth rules)");
+        renderRoadmap();
+      });
+    };
+
+    window.disconnectFirebase = function () {
+      if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+      localStorage.removeItem(FB_CONFIG_KEY);
+      ui.syncStatus = "Local Only";
+      ui.fbUserEmail = "";
+      renderRoadmap();
+      showToast("Disconnected from cloud");
+    };
+
+    // Helpers
+    function downloadFile(name, content, mime) {
+      var blob = new Blob([content], { type: mime + ";charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    window.copyText = function (txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          showToast("Copied to clipboard");
+        }).catch(function () {
+          fallbackCopy(txt);
+        });
+      } else {
+        fallbackCopy(txt);
+      }
+    };
+
+    window.copyElText = function (id) {
+      var el = document.getElementById(id);
+      if (el) copyText(el.textContent || "");
+    };
+
+    function fallbackCopy(txt) {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Copied!"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Init
+    applyTheme();
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderToday();
+  })();
+  </script>
+</body>
+</html>
